@@ -1,0 +1,2356 @@
+{
+ "format": "sidel-business-cases/1",
+ "savedAt": "2026-11-27T12:22:51.006Z",
+ "rate": 10,
+ "base": 2026,
+ "years": [
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "projects": [
+  {
+   "name": "Ben Li + Dragon Global (merged)",
+   "short": "Ben Li + Dragon",
+   "owner": "Gilles Pradel / Gu Zhimin / Riccardo Codega",
+   "version": "V12 + Codega, 26 Nov 2026",
+   "status": "Proposal",
+   "source": "Ben Li V12 (23 Nov 2026); Business Case Dragon Global (R. Codega, Nov 2026); Ben Li budget plan (Gu Zhimin)",
+   "desc": "Beijing design-to-cost team (17 hires) plus Dragon global offer. Only RoW Dragon margin counted (China volumes happen anyway). 2030-31 Dragon held at 2029 level.",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "Dragon margin",
+     "line": "Dragon RoW equipment margin",
+     "expr": "(D01*D02*D03+D04*D05*D06)/1000",
+     "basis": "Units x price x IM at std cost, RoW only (China volumes not counted)",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Dragon margin",
+     "line": "Dragon services margin",
+     "expr": "D07*D08",
+     "basis": "Services sales x 50% IM, as sent by Codega",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Cost savings",
+     "line": "Dragon + savings above 320k per machine",
+     "expr": "D09*D10*D11/1000",
+     "basis": "Units x saving above 320k x attribution",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Cost savings",
+     "line": "Cost engine savings, non-Dragon",
+     "expr": "D12*(D11/0.65)*(D14/0.12)*(D13/3.5)",
+     "basis": "V12 engine output, scaled linearly when attribution, savings rate or spend covered move (approximation)",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Beijing team, 17 incremental hires",
+     "expr": "D15*D16",
+     "basis": "V12 team cost x factor",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "Transfer support",
+     "line": "EU engineers + Pune supporting the transfer",
+     "expr": "(D17*D18*D19/1000+D20*D21)/1000",
+     "basis": "EU FTE x hours x rate + Pune FTE x cost; travel and rotation not included",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Dragon business development",
+     "expr": "D22/1000",
+     "basis": "Codega BD cost",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "Dragon units, AOA rest (SAP, SA, MEA)",
+     "unit": "units",
+     "vals": [
+      0,
+      3,
+      5,
+      7,
+      7,
+      7
+     ],
+     "source": "Codega Dragon Global, slide 4; 2030-31 held at 2029",
+     "owner": "Riccardo Codega",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D02",
+     "name": "Average price, AOA rest",
+     "unit": "k EUR/unit",
+     "vals": [
+      3800,
+      3800,
+      3700,
+      3700,
+      3700,
+      3700
+     ],
+     "source": "Codega Dragon Global, slide 4",
+     "owner": "Riccardo Codega",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D03",
+     "name": "IM% at std cost, AOA rest",
+     "unit": "%",
+     "vals": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "source": "Codega Dragon Global, slide 4",
+     "owner": "Riccardo Codega",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D04",
+     "name": "Dragon units, outside AOA (LA, CA, EE)",
+     "unit": "units",
+     "vals": [
+      0,
+      0,
+      2,
+      3,
+      3,
+      3
+     ],
+     "source": "Codega Dragon Global, slide 4",
+     "owner": "Riccardo Codega",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D05",
+     "name": "Average price, outside AOA",
+     "unit": "k EUR/unit",
+     "vals": [
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000
+     ],
+     "source": "Codega Dragon Global, slide 4",
+     "owner": "Riccardo Codega",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D06",
+     "name": "IM% at std cost, outside AOA",
+     "unit": "%",
+     "vals": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "source": "Codega Dragon Global, slide 4",
+     "owner": "Riccardo Codega",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D07",
+     "name": "Dragon services sales",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.3,
+      1.4,
+      3.5,
+      3.5,
+      3.5
+     ],
+     "source": "Codega (250k per combi); per year vs installed base not stated",
+     "owner": "Riccardo Codega",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D08",
+     "name": "Services IM%",
+     "unit": "%",
+     "vals": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "source": "Codega Dragon Global, slide 4",
+     "owner": "Riccardo Codega",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D09",
+     "name": "Dragon units, total (China + RoW)",
+     "unit": "units",
+     "vals": [
+      4,
+      9,
+      14,
+      18,
+      18,
+      18
+     ],
+     "source": "Codega (V12 used 8 a year); 2030-31 held",
+     "owner": "Riccardo Codega",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D10",
+     "name": "Dragon + saving above 320k",
+     "unit": "k EUR/machine",
+     "vals": [
+      0,
+      0,
+      50,
+      100,
+      180,
+      180
+     ],
+     "source": "Benli roadmap 150/320/370/420/500k, minus 320k already in Dragon; 2031 = 2030",
+     "owner": "Gu Zhimin",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D11",
+     "name": "Attribution to Ben Li team",
+     "unit": "%",
+     "vals": [
+      0.65,
+      0.65,
+      0.65,
+      0.65,
+      0.65,
+      0.65
+     ],
+     "source": "12 Oct BC and V12; never measured",
+     "owner": "Gilles Pradel / Finance",
+     "conf": "Low",
+     "status": "To confirm"
+    },
+    {
+     "id": "D12",
+     "name": "Cost engine savings, non-Dragon (V12 output)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.07,
+      0.38,
+      1.05,
+      1.974,
+      2.964
+     ],
+     "source": "V12 engine (23 Nov) = V12 savings minus V12 Dragon +; ramp 35/70/90/100%, 5% erosion",
+     "owner": "Gilles Pradel",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D13",
+     "name": "BOM spend covered per delivery engineer",
+     "unit": "M EUR",
+     "vals": [
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5
+     ],
+     "source": "12 Oct BC; addressable spend 250 M EUR is a placeholder",
+     "owner": "Gilles Pradel / Sourcing",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D14",
+     "name": "Savings rate on covered spend",
+     "unit": "%",
+     "vals": [
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12
+     ],
+     "source": "12 Oct BC",
+     "owner": "Gilles Pradel / Sourcing",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D15",
+     "name": "Beijing team cost, 17 hires (V12 output)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.59,
+      1.21,
+      2.13,
+      2.19,
+      2.26
+     ],
+     "source": "V12 (23 Nov); ~125k per head in 2029 incl. leaders; Gu Zhimin plan ~69-72k",
+     "owner": "Gu Zhimin / Michelle Zhao",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D16",
+     "name": "Cost per head factor vs V12",
+     "unit": "x",
+     "vals": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "Lever for sensitivity (Gu Zhimin budget plan ~0.6, Beijing reference ~0.7)",
+     "owner": "Gu Zhimin",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D17",
+     "name": "EU engineers supporting the transfer",
+     "unit": "FTE",
+     "vals": [
+      0,
+      5,
+      2.5,
+      1.25,
+      0,
+      0
+     ],
+     "source": "V12 ring-fenced hours, halving each year",
+     "owner": "Gilles Pradel / EU leads",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D18",
+     "name": "Productive hours per EU FTE",
+     "unit": "h/yr",
+     "vals": [
+      1506,
+      1506,
+      1506,
+      1506,
+      1506,
+      1506
+     ],
+     "source": "Ko envelope basis",
+     "owner": "Finance",
+     "conf": "High",
+     "status": "Agreed"
+    },
+    {
+     "id": "D19",
+     "name": "EU internal rate",
+     "unit": "EUR/h",
+     "vals": [
+      61.5,
+      61.5,
+      61.5,
+      61.5,
+      61.5,
+      61.5
+     ],
+     "source": "V12; 2027 cost-centre plan EU internal 76.6 EUR/h",
+     "owner": "Andrea Mazzoni",
+     "conf": "Low",
+     "status": "To confirm"
+    },
+    {
+     "id": "D20",
+     "name": "Pune FTE supporting the transfer",
+     "unit": "FTE",
+     "vals": [
+      0,
+      3.5,
+      1.75,
+      0.875,
+      0,
+      0
+     ],
+     "source": "V12 ring-fenced hours",
+     "owner": "Vikram Shiralkar",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D21",
+     "name": "Pune cost per FTE",
+     "unit": "k EUR/yr",
+     "vals": [
+      35,
+      35,
+      35,
+      35,
+      35,
+      35
+     ],
+     "source": "IEH loaded rate on file (HR basis 14k)",
+     "owner": "Ingrid Chaume / Finance",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D22",
+     "name": "Dragon business development cost",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      74,
+      77,
+      81,
+      81,
+      81
+     ],
+     "source": "Codega Dragon Global, slide 4; 2030-31 held",
+     "owner": "Riccardo Codega",
+     "conf": "Medium",
+     "status": "Estimate"
+    }
+   ],
+   "sens": [
+    {
+     "case": "Attribution 50%",
+     "id": "D11",
+     "op": "set",
+     "val": 0.5,
+     "year": "",
+     "desc": "Attribution of Dragon + and engine savings drops to 50%"
+    },
+    {
+     "case": "Dragon volumes -30%",
+     "id": "D01",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": "All Dragon units and services -30%"
+    },
+    {
+     "case": "Dragon volumes -30%",
+     "id": "D04",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Dragon volumes -30%",
+     "id": "D07",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Dragon volumes -30%",
+     "id": "D09",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "No RoW Dragon margin",
+     "id": "D03",
+     "op": "set",
+     "val": 0,
+     "year": "",
+     "desc": "Only Ben Li cost savings counted"
+    },
+    {
+     "case": "No RoW Dragon margin",
+     "id": "D06",
+     "op": "set",
+     "val": 0,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "No RoW Dragon margin",
+     "id": "D08",
+     "op": "set",
+     "val": 0,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "EU support at 76.6 EUR/h",
+     "id": "D19",
+     "op": "set",
+     "val": 76.6,
+     "year": "",
+     "desc": "EU internal rate of the 2027 cost-centre plan"
+    },
+    {
+     "case": "Beijing cost +20%",
+     "id": "D16",
+     "op": "set",
+     "val": 1.2,
+     "year": "",
+     "desc": "Leaders and inflation above V12"
+    },
+    {
+     "case": "Downside combined",
+     "id": "D11",
+     "op": "set",
+     "val": 0.5,
+     "year": "",
+     "desc": "Attribution 50%, volumes -30%, EU 76.6 EUR/h"
+    },
+    {
+     "case": "Downside combined",
+     "id": "D01",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Downside combined",
+     "id": "D04",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Downside combined",
+     "id": "D07",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Downside combined",
+     "id": "D09",
+     "op": "x",
+     "val": 0.7,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Downside combined",
+     "id": "D19",
+     "op": "set",
+     "val": 76.6,
+     "year": "",
+     "desc": ""
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "Budget plan rate 69k per FTE flat vs Beijing reference ~81k loaded (+3%/yr)",
+     "impact": "ETO cost +0.35 to 0.4 M EUR/yr from 2029",
+     "owner": "Gu Zhimin / Michelle Zhao",
+     "due": "1 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "V12 team cost ~125k per head vs budget plan ~72k per incremental head",
+     "impact": "2029 gap 0.84 M EUR between the two views",
+     "owner": "Gu Zhimin / Finance",
+     "due": "1 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "EU transfer support not in the budget plan; travel and rotation not costed",
+     "impact": "0.59 / 0.29 / 0.15 M EUR, ~0.7 in 2027 at 76.6 EUR/h",
+     "owner": "Gu Zhimin",
+     "due": "1 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "Under-absorption not in the case: ETO learning curve -160/-80/-120k, CTO BFL+CCF ~5 FTE unbooked",
+     "impact": "~0.3 to 0.5 M EUR/yr",
+     "owner": "Gu Zhimin",
+     "due": "1 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "5",
+     "issue": "Codega sales line: units x price lower than sent in 2028-29 (49.6 / 64.3 vs 59.1 / 78.4)",
+     "impact": "IM overstated ~1.0-1.4 M EUR in his case",
+     "owner": "Riccardo Codega",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "6",
+     "issue": "Does Codega std cost already include part of Dragon +? Risk of double count",
+     "impact": "Up to 1.2 M EUR/yr in 2029",
+     "owner": "Riccardo Codega",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "7",
+     "issue": "Headcount overlap: Codega 15 Dragon owners vs V12 17 hires (one Beijing team)",
+     "impact": "Cost counted once in this case",
+     "owner": "Gilles Pradel / Riccardo Codega",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "8",
+     "issue": "Attribution 65% never measured",
+     "impact": "See sensitivity 'Attribution 50%'",
+     "owner": "Finance / Sourcing",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "9",
+     "issue": "2030-31 Dragon volumes and margin extrapolated at 2029 level",
+     "impact": "Codega case stops in 2029",
+     "owner": "Riccardo Codega",
+     "due": "Q1 2027",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Orchestra 2.0, India engineering capacity",
+   "short": "Orchestra 2.0",
+   "owner": "Gilles Pradel / Deepak Kumar / Vikram Shiralkar",
+   "version": "O2 V7, 9 Nov 2026",
+   "status": "Proposal",
+   "source": "SIDEL_India_Engineering_Capacity_2027_Deepak_O2_V7 (9 Nov 2026)",
+   "desc": "Lever 1 (fill IEH to 79%, no hire) plus 23 India hires replacing 21 EU positions. India cost 14k EUR/FTE (HR basis). 2029-31 = 2028 run rate without Delivery Leads (derived).",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "EU externals stopped",
+     "line": "Lever 1: EU work absorbed in Pune",
+     "expr": "D01*D02*D03/1000000",
+     "basis": "Externals absorbed x hours x rate, no hire",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "EU externals stopped",
+     "line": "Wave 1: 7 EU contractors stopped",
+     "expr": "D04*D05/1000",
+     "basis": "Actual contractor cost x share of year gone",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "EU externals stopped",
+     "line": "Wave 2: 14 EU positions stopped",
+     "expr": "D06*D07*D08/1000",
+     "basis": "Positions x cost x share of year gone",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Wave 1: 9 India engineers",
+     "expr": "D09*D10*D11/1000",
+     "basis": "Engineers x India cost x share of year paid",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Wave 2: 14 India engineers",
+     "expr": "D12*D10*D13/1000",
+     "basis": "Engineers x India cost x share of year paid",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "One-off",
+     "line": "Recruitment agency",
+     "expr": "D14/1000",
+     "basis": "O2 V7",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "Transfer support",
+     "line": "Delivery Leads in Europe",
+     "expr": "D15/1000",
+     "basis": "Onboarding and transfer, stop end 2028",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "EU external FTE absorbed in Pune (Lever 1), yearly average",
+     "unit": "FTE",
+     "vals": [
+      0,
+      8,
+      16,
+      16,
+      16,
+      16
+     ],
+     "source": "O2 V7: ~16 externals, ramp 50/117/183/250k in 2027",
+     "owner": "Vikram Shiralkar",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D02",
+     "name": "Hours per external FTE",
+     "unit": "h/yr",
+     "vals": [
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+     ],
+     "source": "O2 V7",
+     "owner": "Vikram Shiralkar",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D03",
+     "name": "EU external rate (Lever 1)",
+     "unit": "EUR/h",
+     "vals": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+     ],
+     "source": "O2 V7 (Finance uses 61.5)",
+     "owner": "Andrea Mazzoni",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D04",
+     "name": "Wave 1 contractors, annual cost (7 contractors)",
+     "unit": "k EUR/yr",
+     "vals": [
+      541,
+      541,
+      541,
+      541,
+      541,
+      541
+     ],
+     "source": "O2 V7 actual rates (Parma 5, Octeville 2)",
+     "owner": "EU leads",
+     "conf": "High",
+     "status": "To confirm"
+    },
+    {
+     "id": "D05",
+     "name": "Share of year wave 1 contractors gone",
+     "unit": "%",
+     "vals": [
+      0,
+      0.5,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "Out end June 2027",
+     "owner": "EU leads",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D06",
+     "name": "Wave 2 EU positions stopped",
+     "unit": "count",
+     "vals": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+     ],
+     "source": "O2 V7",
+     "owner": "EU leads",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D07",
+     "name": "Cost per wave 2 position",
+     "unit": "k EUR/yr",
+     "vals": [
+      68.29,
+      68.29,
+      68.29,
+      68.29,
+      68.29,
+      68.29
+     ],
+     "source": "O2 V7: 956k / 14 (Vikram's 20 positions at actual rates)",
+     "owner": "Vikram Shiralkar",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D08",
+     "name": "Share of year wave 2 positions gone",
+     "unit": "%",
+     "vals": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "Out end December 2027",
+     "owner": "EU leads",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D09",
+     "name": "India engineers, wave 1",
+     "unit": "FTE",
+     "vals": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "source": "O2 V7",
+     "owner": "Deepak Kumar",
+     "conf": "High",
+     "status": "To confirm"
+    },
+    {
+     "id": "D10",
+     "name": "India cost per FTE",
+     "unit": "k EUR/yr",
+     "vals": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+     ],
+     "source": "HR workforce planning (Ingrid); IEH loaded ~35k on file",
+     "owner": "Ingrid Chaume",
+     "conf": "Low",
+     "status": "To confirm"
+    },
+    {
+     "id": "D11",
+     "name": "Share of year paid, wave 1",
+     "unit": "%",
+     "vals": [
+      0,
+      0.85,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "Hires Feb-Mar 2027",
+     "owner": "Deepak Kumar",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D12",
+     "name": "India engineers, wave 2",
+     "unit": "FTE",
+     "vals": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+     ],
+     "source": "O2 V7",
+     "owner": "Deepak Kumar",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D13",
+     "name": "Share of year paid, wave 2",
+     "unit": "%",
+     "vals": [
+      0,
+      0.5,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "Hires from July 2027",
+     "owner": "Deepak Kumar",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D14",
+     "name": "Recruitment agency",
+     "unit": "k EUR",
+     "vals": [
+      0,
+      28,
+      0,
+      0,
+      0,
+      0
+     ],
+     "source": "O2 V7",
+     "owner": "Deepak Kumar",
+     "conf": "High",
+     "status": "Estimate"
+    },
+    {
+     "id": "D15",
+     "name": "Delivery Leads in Europe",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      316,
+      315,
+      0,
+      0,
+      0
+     ],
+     "source": "O2 V7: 630k over 2027-28, stop end 2028",
+     "owner": "Deepak Kumar",
+     "conf": "Medium",
+     "status": "To confirm"
+    }
+   ],
+   "sens": [
+    {
+     "case": "India cost 35k per FTE",
+     "id": "D10",
+     "op": "set",
+     "val": 35,
+     "year": "",
+     "desc": "IEH loaded rate on file instead of HR 14k"
+    },
+    {
+     "case": "Lever 1 at half",
+     "id": "D01",
+     "op": "x",
+     "val": 0.5,
+     "year": "",
+     "desc": "Occupancy target (70% to 79%) only half reached"
+    },
+    {
+     "case": "Wave 2 exits 6 months late",
+     "id": "D08",
+     "op": "set",
+     "val": 0.5,
+     "year": "2028",
+     "desc": "Wave 2 positions out end June 2028"
+    },
+    {
+     "case": "One EU rate 61.5 EUR/h",
+     "id": "D03",
+     "op": "set",
+     "val": 61.5,
+     "year": "",
+     "desc": "Finance rate for Lever 1 (upside)"
+    },
+    {
+     "case": "Downside combined",
+     "id": "D10",
+     "op": "set",
+     "val": 35,
+     "year": "",
+     "desc": "India 35k, Lever 1 at half, wave 2 late"
+    },
+    {
+     "case": "Downside combined",
+     "id": "D01",
+     "op": "x",
+     "val": 0.5,
+     "year": "",
+     "desc": ""
+    },
+    {
+     "case": "Downside combined",
+     "id": "D08",
+     "op": "set",
+     "val": 0.5,
+     "year": "2028",
+     "desc": ""
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "India cost 14k (HR basis) vs IEH loaded ~35k on file",
+     "impact": "Run rate ~2.4 to ~1.9 M EUR/yr",
+     "owner": "Ingrid Chaume / Finance",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "Savings count only when a named EU contract ends (exit list by name and date)",
+     "impact": "All benefit lines",
+     "owner": "EU leads",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "One EU rate for both levers (50 vs 61.5 EUR/h)",
+     "impact": "Lever 1 +0.35 M EUR/yr at 61.5",
+     "owner": "Andrea Mazzoni",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "Overlap with Ko Scenario C (25 EU externals out): avoid double counting",
+     "impact": "Up to all externals savings",
+     "owner": "Andrea Mazzoni",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "5",
+     "issue": "IEH occupancy 70% to 79% to evidence; Pune attrition",
+     "impact": "Lever 1 (1.2 M EUR/yr)",
+     "owner": "Vikram Shiralkar",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "6",
+     "issue": "2029-31 run rate derived; Delivery Leads stop end 2028 to confirm",
+     "impact": "0.32 M EUR/yr if Delivery Leads stay",
+     "owner": "Deepak Kumar",
+     "due": "Q1 2027",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Modularisation and standardisation (M&S, One Configuration)",
+   "short": "Modularisation",
+   "owner": "Stephane Lorange",
+   "version": "V0 draft, 27 Nov 2026",
+   "status": "Draft",
+   "source": "Engineering savings plan 2027-2029 (6 Oct 2026, D3 and D6); Prog 4 M&S product cost (Ingrid deck 28 Oct); CE proposal 19 Nov (portfolio coverage)",
+   "desc": "Fewer variants, reusable modules and CTO reuse (CESAMES model, One Configuration). Product cost saving shared with Programme 4; engineering hours from simplification and CTO reuse.",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "Product cost",
+     "line": "Product cost saving from modular platforms",
+     "expr": "D01*D02*D03",
+     "basis": "Run-rate saving x ramp x share credited to engineering",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Engineering hours",
+     "line": "Simplification and CTO reuse hours",
+     "expr": "(D04+D05)*D06",
+     "basis": "Savings plan D3 + D6, risk-weighted",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Engineering FTE on modularisation",
+     "expr": "D07*D08/1000",
+     "basis": "FTE x EU internal cost",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "One-off",
+     "line": "External method support",
+     "expr": "D09/1000",
+     "basis": "CESAMES or similar",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "M&S product cost saving at full run rate",
+     "unit": "M EUR/yr",
+     "vals": [
+      4.1,
+      4.1,
+      4.1,
+      4.1,
+      4.1,
+      4.1
+     ],
+     "source": "Prog 4 M&S product cost (beyond envelope, Ingrid deck 28 Oct)",
+     "owner": "Stephane Lorange",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D02",
+     "name": "Ramp-up of product cost saving",
+     "unit": "%",
+     "vals": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1
+     ],
+     "source": "PLACEHOLDER, to replace: ramp assumption",
+     "owner": "Stephane Lorange",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D03",
+     "name": "Share attributable to engineering M&S work",
+     "unit": "%",
+     "vals": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "source": "PLACEHOLDER, to replace: split with Programme 4 / Sourcing",
+     "owner": "Gilles Pradel / Prog 4",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D04",
+     "name": "Simplification, engineering hours saved (savings plan D3)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.26,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "source": "Savings plan 6 Oct; 2030-31 held at 2029",
+     "owner": "Stephane Lorange",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D05",
+     "name": "CTO reuse, engineering hours saved (savings plan D6)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.13,
+      0.18,
+      0.17,
+      0.17,
+      0.17
+     ],
+     "source": "Savings plan 6 Oct; 2030-31 held at 2029",
+     "owner": "Stephane Lorange",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D06",
+     "name": "Risk weighting of savings plan levers",
+     "unit": "%",
+     "vals": [
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "source": "Savings plan 6 Oct (70% for D3, D5, D6)",
+     "owner": "Gilles Pradel",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D07",
+     "name": "Engineering FTE on modularisation work",
+     "unit": "FTE",
+     "vals": [
+      0,
+      4,
+      4,
+      3,
+      2,
+      2
+     ],
+     "source": "PLACEHOLDER, to replace: team size",
+     "owner": "Stephane Lorange",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D08",
+     "name": "Cost per EU internal FTE",
+     "unit": "k EUR/yr",
+     "vals": [
+      96,
+      96,
+      96,
+      96,
+      96,
+      96
+     ],
+     "source": "R&D 2027 scenarios (4 Nov)",
+     "owner": "Andrea Mazzoni",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D09",
+     "name": "External method support (CESAMES)",
+     "unit": "k EUR",
+     "vals": [
+      0,
+      150,
+      100,
+      0,
+      0,
+      0
+     ],
+     "source": "PLACEHOLDER, to replace: consultancy budget",
+     "owner": "Stephane Lorange",
+     "conf": "Low",
+     "status": "Estimate"
+    }
+   ],
+   "sens": [
+    {
+     "case": "Product cost saving at 50%",
+     "id": "D01",
+     "op": "x",
+     "val": 0.5,
+     "year": "",
+     "desc": "Half of the Prog 4 run rate delivered"
+    },
+    {
+     "case": "All credited to engineering",
+     "id": "D03",
+     "op": "set",
+     "val": 1,
+     "year": "",
+     "desc": "Upside if Prog 4 credits the full saving"
+    },
+    {
+     "case": "Ramp one year later",
+     "id": "D02",
+     "op": "set",
+     "val": 0,
+     "year": "2027",
+     "desc": "No product saving in 2027"
+    },
+    {
+     "case": "Ramp one year later",
+     "id": "D02",
+     "op": "set",
+     "val": 0.25,
+     "year": "2028",
+     "desc": ""
+    },
+    {
+     "case": "Ramp one year later",
+     "id": "D02",
+     "op": "set",
+     "val": 0.5,
+     "year": "2029",
+     "desc": ""
+    },
+    {
+     "case": "Ramp one year later",
+     "id": "D02",
+     "op": "set",
+     "val": 0.75,
+     "year": "2030",
+     "desc": ""
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "Split of the 4.1 M EUR product cost saving between Programme 4, Sourcing and Engineering",
+     "impact": "D03 placeholder 50%",
+     "owner": "Gilles Pradel / Prog 4",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "Standard portfolio coverage targets per family (Blower 49%, Evofill 44%, X4 2%, Evodeco 86% today)",
+     "impact": "Drives the ramp",
+     "owner": "Stephane Lorange",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "Team size and external support are placeholders",
+     "impact": "Cost lines",
+     "owner": "Stephane Lorange",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "Overlap with Ko 2027-2029 savings path (D3, D6 already counted there)",
+     "impact": "Engineering hours line",
+     "owner": "Andrea Mazzoni",
+     "due": "Q1 2027",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Change control and first-time-right (ECO, FDM, rework)",
+   "short": "First-time-right",
+   "owner": "Process owner ECO / Electrical Change Board",
+   "version": "V0 draft, 27 Nov 2026",
+   "status": "Draft",
+   "source": "Electrical ECO pilot Octeville (exec read-out 2 Oct, workshop 7 Oct); ECO master data W43; savings plan 6 Oct (D5 rework)",
+   "desc": "Fewer late changes and less rework: electrical change board, cost per change, ECO backlog. Pilot at Octeville, then extension to other sites.",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "Change cost avoided",
+     "line": "Electrical change cost avoided",
+     "expr": "D01*D02*D03/1000",
+     "basis": "Avoidable cost per site x sites x capture",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Rework",
+     "line": "Rework reduction",
+     "expr": "D04*D05",
+     "basis": "Savings plan D5, risk-weighted",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Change board, data owners, process owner",
+     "expr": "D06*D07/1000",
+     "basis": "FTE x EU internal cost",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "Tools",
+     "line": "ECO tooling",
+     "expr": "D08/1000",
+     "basis": "ADO, dashboard, cost model",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "Avoidable electrical change cost at the pilot site",
+     "unit": "k EUR/yr",
+     "vals": [
+      372,
+      372,
+      372,
+      372,
+      372,
+      372
+     ],
+     "source": "Exec read-out 2 Oct: 186k avoidable per half-year (model estimate)",
+     "owner": "Electrical Change Board",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D02",
+     "name": "Number of sites in scope",
+     "unit": "sites",
+     "vals": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      3
+     ],
+     "source": "PLACEHOLDER, to replace: Octeville 2027, then Parma and others",
+     "owner": "Process owner ECO",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D03",
+     "name": "Share of avoidable cost captured",
+     "unit": "%",
+     "vals": [
+      0,
+      0.5,
+      0.7,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "source": "PLACEHOLDER, to replace: capture curve",
+     "owner": "Process owner ECO",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D04",
+     "name": "Rework reduction (savings plan D5)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "source": "Savings plan 6 Oct",
+     "owner": "Gu Zhimin / Quality",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D05",
+     "name": "Risk weighting of savings plan levers",
+     "unit": "%",
+     "vals": [
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "source": "Savings plan 6 Oct",
+     "owner": "Gilles Pradel",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D06",
+     "name": "FTE for change board, data owners and process owner",
+     "unit": "FTE",
+     "vals": [
+      0,
+      2,
+      2,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "source": "PLACEHOLDER, to replace: staffing",
+     "owner": "Process owner ECO",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D07",
+     "name": "Cost per EU internal FTE",
+     "unit": "k EUR/yr",
+     "vals": [
+      96,
+      96,
+      96,
+      96,
+      96,
+      96
+     ],
+     "source": "R&D 2027 scenarios (4 Nov)",
+     "owner": "Andrea Mazzoni",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D08",
+     "name": "Tooling (ADO, ECO dashboard, cost-per-change model)",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      80,
+      40,
+      40,
+      40,
+      40
+     ],
+     "source": "PLACEHOLDER, to replace: tool budget",
+     "owner": "Digital / IT",
+     "conf": "Low",
+     "status": "Estimate"
+    }
+   ],
+   "sens": [
+    {
+     "case": "Pilot site only",
+     "id": "D02",
+     "op": "set",
+     "val": 1,
+     "year": "",
+     "desc": "No extension beyond Octeville"
+    },
+    {
+     "case": "Avoidable cost x2 (cabinet 4% of 9 M EUR)",
+     "id": "D01",
+     "op": "x",
+     "val": 2,
+     "year": "",
+     "desc": "If cabinet modification cost (>=4% of ~9 M EUR) is mostly avoidable"
+    },
+    {
+     "case": "Capture 50% max",
+     "id": "D03",
+     "op": "set",
+     "val": 0.5,
+     "year": "",
+     "desc": "Lower capture"
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "Pilot cost model is an estimate (366k per half-year, range 201 to 838k); no reliable cost per change yet",
+     "impact": "D01",
+     "owner": "Electrical Change Board",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "Extension to other sites and their avoidable cost not measured",
+     "impact": "D02 placeholder",
+     "owner": "Process owner ECO",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "ECO backlog ~7,500 open, 54% older than two years: value of clean-up not quantified",
+     "impact": "Not in the case",
+     "owner": "Process owner ECO",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "Overlap between electrical change cost and rework lines to check",
+     "impact": "Possible double count",
+     "owner": "Gu Zhimin",
+     "due": "Q1 2027",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Digital engineering: PLM, ALM and AI",
+   "short": "PLM / ALM / AI",
+   "owner": "Matteo Pulli / Gilles Pradel",
+   "version": "V0 draft, 27 Nov 2026",
+   "status": "Draft",
+   "source": "PLM productivity business case (8 Jul 2026: 4/8/12% on 103 M EUR); savings plan 6 Oct (AI D4 0.61); Gilles 20 Nov (PLM team ~12 internal from 2028)",
+   "desc": "Teamcenter replacement and ALM (software lifecycle), plus engineering AI use cases (knowledge lineage, change-impact flagging).",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "Engineering hours",
+     "line": "PLM / ALM productivity",
+     "expr": "D01*D02*D03",
+     "basis": "Baseline x productivity x ramp",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Engineering hours",
+     "line": "Engineering AI use cases",
+     "expr": "D04",
+     "basis": "Savings plan D4",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "PLM project team",
+     "expr": "D05*D06/1000",
+     "basis": "FTE x EU internal cost",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "Licences / integrator",
+     "line": "PLM licences and integrator",
+     "expr": "D07/1000",
+     "basis": "Placeholder until vendor offer",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "Licences / integrator",
+     "line": "AI sandbox and use cases",
+     "expr": "D08/1000",
+     "basis": "Placeholder",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "Engineering cost baseline for PLM productivity",
+     "unit": "M EUR",
+     "vals": [
+      103,
+      103,
+      103,
+      103,
+      103,
+      103
+     ],
+     "source": "PLM business case 8 Jul",
+     "owner": "Matteo Pulli",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D02",
+     "name": "PLM productivity gain at full run rate",
+     "unit": "%",
+     "vals": [
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04
+     ],
+     "source": "PLM business case, conservative scenario (8% and 12% also modelled)",
+     "owner": "Matteo Pulli",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D03",
+     "name": "PLM benefit ramp",
+     "unit": "%",
+     "vals": [
+      0,
+      0,
+      0,
+      0.5,
+      1,
+      1
+     ],
+     "source": "PLACEHOLDER, to replace: ramp; Ingrid deck shows 4.1/yr from 2029",
+     "owner": "Matteo Pulli",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D04",
+     "name": "Engineering AI savings (savings plan D4)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.1,
+      0.2,
+      0.31,
+      0.31,
+      0.31
+     ],
+     "source": "Savings plan 6 Oct: 0.61 over 2027-29, split by year assumed",
+     "owner": "Gilles Pradel",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D05",
+     "name": "PLM project team",
+     "unit": "FTE",
+     "vals": [
+      0,
+      0,
+      12,
+      12,
+      6,
+      4
+     ],
+     "source": "Gilles 20 Nov: ~12 internal from 2028; tail placeholder",
+     "owner": "Matteo Pulli",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D06",
+     "name": "Cost per EU internal FTE",
+     "unit": "k EUR/yr",
+     "vals": [
+      96,
+      96,
+      96,
+      96,
+      96,
+      96
+     ],
+     "source": "R&D 2027 scenarios (4 Nov)",
+     "owner": "Andrea Mazzoni",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D07",
+     "name": "Licences and integrator",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      0,
+      800,
+      800,
+      400,
+      400
+     ],
+     "source": "PLACEHOLDER, to replace: vendor offer needed",
+     "owner": "Matteo Pulli",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D08",
+     "name": "AI sandbox, Copilot and use-case build",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      50,
+      100,
+      100,
+      100,
+      100
+     ],
+     "source": "PLACEHOLDER, to replace: Digital/IT funding",
+     "owner": "Digital / IT",
+     "conf": "Low",
+     "status": "Estimate"
+    }
+   ],
+   "sens": [
+    {
+     "case": "PLM productivity 8%",
+     "id": "D02",
+     "op": "set",
+     "val": 0.08,
+     "year": "",
+     "desc": "Mid scenario of the PLM case"
+    },
+    {
+     "case": "PLM full benefit from 2029",
+     "id": "D03",
+     "op": "set",
+     "val": 1,
+     "year": "2029",
+     "desc": "As in the Ingrid deck"
+    },
+    {
+     "case": "Licences +50%",
+     "id": "D07",
+     "op": "x",
+     "val": 1.5,
+     "year": "",
+     "desc": "Higher vendor cost"
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "PLM licence and integrator cost not known (placeholder 0.8 M EUR/yr)",
+     "impact": "Main cost line",
+     "owner": "Matteo Pulli",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "Ramp of PLM productivity after go-live",
+     "impact": "D03",
+     "owner": "Matteo Pulli",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "AI savings split by year assumed; four use cases still at sandbox stage",
+     "impact": "D04",
+     "owner": "Gilles Pradel",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "Copilot / AI funding owner (Digital/IT vs Engineering)",
+     "impact": "D08",
+     "owner": "Digital / IT",
+     "due": "Q1 2027",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Chief Engineers and indirect/direct ratio",
+   "short": "Chief Engineers",
+   "owner": "Gilles Pradel / Damien Fournier / Lionel Lichnewsky",
+   "version": "V0 draft, 27 Nov 2026",
+   "status": "Draft",
+   "source": "PO cost model counter-proposal (31 Oct, move 13 by role); Andrea 2 Nov proposal; savings plan 6 Oct (A4 vacancy gate); CE proposal 19 Nov",
+   "desc": "Platform Owners become Chief Engineers by role (13), 6 duplicated lead roles removed, 40% WBS booking replacing EU external hours, vacancy gate. Sidel view: the move itself is a transfer (indirect down, Engineering up).",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "Roles removed",
+     "line": "Duplicated lead roles removed",
+     "expr": "D01*D02*D03/1000",
+     "basis": "Roles x share of year x cost",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "EU externals stopped",
+     "line": "PO booked hours replacing EU externals",
+     "expr": "D04*D05*D06/1000000",
+     "basis": "FTE eq. x hours x rate",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Roles removed",
+     "line": "Vacancy gate",
+     "expr": "D07*D08",
+     "basis": "Savings plan A4, risk-weighted",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Grade upgrades and community head",
+     "expr": "D09/1000",
+     "basis": "Placeholder",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "Duplicated lead roles removed",
+     "unit": "roles",
+     "vals": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "source": "31 Oct counter-proposal (scenario E logic)",
+     "owner": "Gilles Pradel / Damien Fournier",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D02",
+     "name": "Share of year the roles are gone",
+     "unit": "%",
+     "vals": [
+      0,
+      0.76,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "0.50 M EUR in 2027 vs 0.66 run rate",
+     "owner": "Gilles Pradel",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D03",
+     "name": "Cost per duplicated role",
+     "unit": "k EUR/yr",
+     "vals": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+     ],
+     "source": "0.66 M EUR / 6 roles",
+     "owner": "HR / Finance",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D04",
+     "name": "PO hours booked replacing EU externals",
+     "unit": "FTE eq.",
+     "vals": [
+      0,
+      4.2,
+      4.8,
+      4.8,
+      4.8,
+      4.8
+     ],
+     "source": "31 Oct: 40% booking, pro rata (0.39 in 2027, ~0.44 run rate)",
+     "owner": "Lionel Lichnewsky",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D05",
+     "name": "Hours per FTE",
+     "unit": "h/yr",
+     "vals": [
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+     ],
+     "source": "Savings plan basis",
+     "owner": "Finance",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D06",
+     "name": "EU external rate",
+     "unit": "EUR/h",
+     "vals": [
+      61.5,
+      61.5,
+      61.5,
+      61.5,
+      61.5,
+      61.5
+     ],
+     "source": "Ko envelope / V12 basis",
+     "owner": "Andrea Mazzoni",
+     "conf": "Medium",
+     "status": "To confirm"
+    },
+    {
+     "id": "D07",
+     "name": "Vacancy gate savings (savings plan A4)",
+     "unit": "M EUR",
+     "vals": [
+      0,
+      0.14,
+      0.29,
+      0.29,
+      0.29,
+      0.29
+     ],
+     "source": "Savings plan 6 Oct; 2030-31 held",
+     "owner": "Gilles Pradel",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D08",
+     "name": "Risk weighting of A2/A4 levers",
+     "unit": "%",
+     "vals": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "source": "Savings plan 6 Oct",
+     "owner": "Gilles Pradel",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D09",
+     "name": "Chief Engineer grade upgrades and head of community",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      100
+     ],
+     "source": "PLACEHOLDER, to replace: HR to cost",
+     "owner": "HR",
+     "conf": "Low",
+     "status": "Estimate"
+    }
+   ],
+   "sens": [
+    {
+     "case": "Booking 20% instead of 40%",
+     "id": "D04",
+     "op": "x",
+     "val": 0.5,
+     "year": "",
+     "desc": "Half the booked hours"
+    },
+    {
+     "case": "Only 3 roles removed",
+     "id": "D01",
+     "op": "set",
+     "val": 3,
+     "year": "",
+     "desc": "Half the duplicated roles"
+    },
+    {
+     "case": "Booking at 60%",
+     "id": "D04",
+     "op": "x",
+     "val": 1.5,
+     "year": "",
+     "desc": "Upside"
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "PO roster and real cost from HR (1.39 M EUR estimate for 13 roles; Ko says ~2.0 for all)",
+     "impact": "Transfer size",
+     "owner": "HR / Andrea Mazzoni",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "Ask indirect budget to follow the people (transfer neutral for Sidel)",
+     "impact": "Engineering budget +1.39 otherwise",
+     "owner": "Gilles Pradel / Ko",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "Six duplicated roles to name; redeployment on vacancies by Q2 2027",
+     "impact": "D01",
+     "owner": "Damien Fournier / Gilles Pradel",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "40% WBS booking to be evidenced (activity log W49-W50)",
+     "impact": "D04",
+     "owner": "Lionel Lichnewsky",
+     "due": "W50",
+     "status": "Open"
+    },
+    {
+     "n": "5",
+     "issue": "Overlap with EU externals counted in Orchestra and Scenario C",
+     "impact": "Booked hours line",
+     "owner": "Andrea Mazzoni",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Engineering sourcing: externals panel and electronics partner",
+   "short": "Eng. sourcing",
+   "owner": "Gilles Pradel / Purchasing",
+   "version": "V0 draft, 27 Nov 2026",
+   "status": "Draft",
+   "source": "Savings plan 6 Oct (A3 supplier panel 0.50); revised proposal 30 Sep (107 externals, consolidate companies); critical capabilities brief 25 Nov (L&T evaluation, NDA pending)",
+   "desc": "Fewer external engineering companies at one rate, and an electronics partner (L&T under evaluation) to exit TPE/Axfortech dependency.",
+   "include": true,
+   "lines": [
+    {
+     "type": "Benefit",
+     "cat": "Rate and panel",
+     "line": "Externals panel consolidation",
+     "expr": "D01*D02",
+     "basis": "Run rate x ramp",
+     "vals": null
+    },
+    {
+     "type": "Benefit",
+     "cat": "Electronics",
+     "line": "Electronics partner savings",
+     "expr": "D03*D04/1000",
+     "basis": "Spend x saving rate (spend to provide)",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "One-off",
+     "line": "Transfer to electronics partner",
+     "expr": "D05/1000",
+     "basis": "Placeholder",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "People",
+     "line": "Vendor management",
+     "expr": "D06*D07/1000",
+     "basis": "FTE x EU internal cost",
+     "vals": null
+    }
+   ],
+   "drivers": [
+    {
+     "id": "D01",
+     "name": "Supplier panel savings at run rate (savings plan A3)",
+     "unit": "M EUR/yr",
+     "vals": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "source": "Savings plan 6 Oct",
+     "owner": "Purchasing",
+     "conf": "Medium",
+     "status": "Estimate"
+    },
+    {
+     "id": "D02",
+     "name": "Panel savings ramp",
+     "unit": "%",
+     "vals": [
+      0,
+      0.5,
+      1,
+      1,
+      1,
+      1
+     ],
+     "source": "PLACEHOLDER, to replace: ramp",
+     "owner": "Purchasing",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D03",
+     "name": "Electronics spend with TPE/Axfortech",
+     "unit": "k EUR/yr",
+     "vals": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "source": "TO PROVIDE (Purchasing): spend not known, line stays at zero",
+     "owner": "Purchasing",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D04",
+     "name": "Saving rate with new electronics partner",
+     "unit": "%",
+     "vals": [
+      0,
+      0,
+      0.05,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "source": "PLACEHOLDER, to replace: pending L&T offer",
+     "owner": "Gilles Pradel",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D05",
+     "name": "Transfer to electronics partner (one-off)",
+     "unit": "k EUR",
+     "vals": [
+      0,
+      0,
+      150,
+      50,
+      0,
+      0
+     ],
+     "source": "PLACEHOLDER, to replace: re-engineering and qualification",
+     "owner": "Gilles Pradel",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D06",
+     "name": "Vendor management effort",
+     "unit": "FTE",
+     "vals": [
+      0,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "source": "PLACEHOLDER, to replace: ",
+     "owner": "Purchasing",
+     "conf": "Low",
+     "status": "Estimate"
+    },
+    {
+     "id": "D07",
+     "name": "Cost per EU internal FTE",
+     "unit": "k EUR/yr",
+     "vals": [
+      96,
+      96,
+      96,
+      96,
+      96,
+      96
+     ],
+     "source": "R&D 2027 scenarios (4 Nov)",
+     "owner": "Andrea Mazzoni",
+     "conf": "Medium",
+     "status": "To confirm"
+    }
+   ],
+   "sens": [
+    {
+     "case": "Panel savings at half",
+     "id": "D01",
+     "op": "x",
+     "val": 0.5,
+     "year": "",
+     "desc": "Lower rate gain"
+    },
+    {
+     "case": "Electronics spend 2 M EUR (illustration)",
+     "id": "D03",
+     "op": "set",
+     "val": 2000,
+     "year": "",
+     "desc": "Illustration only until Purchasing gives the real spend"
+    }
+   ],
+   "issues": [
+    {
+     "n": "1",
+     "issue": "Electronics spend with TPE/Axfortech not known: line at zero",
+     "impact": "Main gap of the case",
+     "owner": "Purchasing",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "2",
+     "issue": "L&T evaluation blocked by NDA with Purchasing (about a month)",
+     "impact": "Electronics line",
+     "owner": "Purchasing",
+     "due": "Dec 2026",
+     "status": "Open"
+    },
+    {
+     "n": "3",
+     "issue": "External companies to keep, consolidate or exit; one rate for the panel",
+     "impact": "Panel line",
+     "owner": "Gilles Pradel / EU leads",
+     "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "4",
+     "issue": "Overlap with externals stopped in Orchestra and Scenario C",
+     "impact": "Panel line",
+     "owner": "Andrea Mazzoni",
+     "due": "4 Dec 2026",
+     "status": "Open"
+    }
+   ]
+  }
+ ]
+}

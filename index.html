@@ -85,6 +85,33 @@ main.home{grid-template-columns:minmax(0,1fr)}main.home .rail{display:none}
 .back{font-weight:700}
 .spark{width:100%;height:38px}
 .c-Draft{background:light-dark(#FAEEDA,#3a2a10);color:light-dark(#854F0B,#f0b65a)}.c-Proposal{background:light-dark(#E6F1FB,#13283f);color:light-dark(#0C447C,#8ec2f5)}
+[hidden]{display:none!important}
+#edit[aria-pressed=true]{background:var(--or);border-color:var(--or);font-weight:700}
+#save.dirty::after{content:' \25CF';color:#FFB27A}
+.ctl .sep{width:1px;height:28px;background:rgba(255,255,255,.35);margin:0 4px}
+#edctl{display:inline-flex;flex-wrap:wrap;gap:10px}
+.msg a{color:#fff}
+.tokf{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:6px}.tokf input{min-height:36px;width:min(360px,80vw);border-radius:6px;border:0;padding:4px 8px;font:inherit}
+.ed input,.ed select,.ed textarea{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);min-height:32px;max-width:none}
+.ed .mgrid input,.ed .mgrid select,.ed .mgrid textarea{width:100%}
+.ed textarea{resize:vertical;line-height:1.35}
+.ed input[type=number]{text-align:right}
+.ed input.calc{background:var(--card);color:var(--mute);border-style:dashed}
+.ed input:focus,.ed select:focus,.ed textarea:focus{outline:2px solid var(--or);outline-offset:0;border-color:var(--or)}
+table.et td{padding:4px 4px;border-bottom:1px solid var(--line)}
+table.et td.nw{white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 14px}.mgrid label{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:3px}.mgrid .wide{grid-column:1/-1}
+.acts2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.ed button,.newc{min-height:34px;padding:5px 12px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);background:transparent;font:inherit;font-size:13.5px;cursor:pointer}
+.ed button:disabled{opacity:.35;cursor:default}
+.ed .mini{min-height:28px;min-width:28px;padding:2px 6px;margin-right:3px;font-size:13px}
+.ed button.del{border-color:var(--red);color:var(--red)}.ed button.arm{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+:root[data-theme=dark] .ed button:not(.del):not(.arm),:root[data-theme=dark] .newc{color:var(--blue);border-color:var(--blue)}
+.ferr{color:var(--red);font-size:12px;max-width:200px;white-space:normal}
+h4.sub{font-size:14px;margin:14px 0 6px;color:var(--mute)}
+.newc{border:2px dashed var(--line);border-radius:12px;min-height:180px;font-size:16px;font-weight:700}
+body.editing header.band{box-shadow:inset 0 -5px 0 var(--or)}
+body.editing main.wrap{grid-template-columns:minmax(0,1fr)}body.editing .rail{display:none}
 @media(prefers-reduced-motion:no-preference){.fig rect{transition:height .25s,y .25s}}
 </style></head><body>
 <header class="band">
@@ -95,7 +122,10 @@ main.home{grid-template-columns:minmax(0,1fr)}main.home .rail{display:none}
     <label for="rate">Discount rate %</label><input id="rate" type="number" step="0.5" min="0" max="30" value="10">
     <label for="base">NPV base year</label><input id="base" type="number" step="1" value="2026">
     <button id="copy" type="button">Copy table</button>
-    <button id="reset" type="button">Reset to built-in data</button>
+    <button id="reset" type="button">Reload saved data</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="edit" type="button" aria-pressed="false">Edit</button>
+    <span id="edctl" hidden><button id="save" type="button">Save to GitHub</button><button id="newc" type="button">+ New business case</button><button id="dl" type="button">Download data</button><button id="tok" type="button">GitHub token</button></span>
   </div>
   <div class="msg" id="msg" role="status"></div>
 </header>
@@ -108,7 +138,7 @@ main.home{grid-template-columns:minmax(0,1fr)}main.home .rail{display:none}
     <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Benefits, costs and cumulative net by year"></svg></div>
     <div class="leg" id="leg"></div>
     <div id="body"></div>
-    <p class="note">All amounts in M EUR, incremental vs. today. Costs entered positive in Excel and shown negative here. Data: Ben Li V12 + Dragon Global (Codega), 26 Nov 2026; Orchestra 2.0 O2 V7, 9 Nov 2026; five V0 drafts (27 Nov 2026) with placeholder drivers flagged Low / Estimate. Strictly Confidential - Sidel Property. Load the Excel workbook to update.</p>
+    <p class="note" id="note">All amounts in M EUR, incremental vs. today. Costs entered positive in Excel and shown negative here. Data: Ben Li V12 + Dragon Global (Codega), 26 Nov 2026; Orchestra 2.0 O2 V7, 9 Nov 2026; five V0 drafts (27 Nov 2026) with placeholder drivers flagged Low / Estimate. Strictly Confidential - Sidel Property. Load the Excel workbook to update.</p>
   </section>
 </main>
 <script>
@@ -164,10 +194,7 @@ function totals(p, lv){
           tb: ben.reduce((a, b) => a + b, 0), tc: cost.reduce((a, b) => a + b, 0), tn: net.reduce((a, b) => a + b, 0)};
 }
 const calc = p => totals(p);
-function loadSample(){
-  S = {years: [2026, 2027, 2028, 2029, 2030, 2031], projects: SAMPLE.map(p => ({...JSON.parse(JSON.stringify(p)), include: true}))};
-  S.projects.forEach(p => { p.lines.forEach(l => l.vals = null); prep(p); });
-}
+function loadSample(){ loadData(JSON.parse(JSON.stringify(SAMPLE))); }
 const combined = () => { const inc = S.projects.filter(p => p.include); return {name: 'Combined portfolio', short: 'Combined portfolio', inc, lines: inc.flatMap(p => p.lines)}; };
 function rail(){
   const c = combined(), cc = calc(c);
@@ -278,12 +305,15 @@ function body(){
         <h4>${esc(p.name)}</h4><div class="big"><div><b class="${q.tn < 0 ? 'neg' : 'pos'}">${f1(q.tn)}</b><span>Net ${S.years[0]}-${String(S.years.at(-1)).slice(2)}, M€</span></div><div><b>${f1(q.npv)}</b><span>NPV, M€</span></div><div><b>${esc(q.payback)}</b><span>Payback</span></div></div>
         ${spark(q)}<div class="row"><span>${confc(p)}</span><span>${p.issues.length + p.checks.length} open issues</span></div>
         <div class="acts"><label><input type="checkbox" data-i="${i}" ${p.include ? 'checked' : ''}> Include</label><button class="open" type="button" data-o="${i}">Open business case</button></div></article>`; });
+    if (EDIT) h += `<button type="button" class="newc" data-a="newcase">+ New business case</button>`;
     h += `</div><h3>Combined table</h3><div class="scroll"><table id="tbl"><thead><tr><th>Business case</th>${yh()}<th>Total</th><th>NPV</th><th>Payback</th><th>Open issues</th></tr></thead><tbody>`;
     c.inc.forEach(p => { const q = calc(p); h += `<tr><td>${esc(p.name)}</td>${q.net.map(v => `<td>${f2(v)}</td>`).join('')}<td>${f2(q.tn)}</td><td>${f2(q.npv)}</td><td>${esc(q.payback)}</td><td>${p.issues.length + p.checks.length}</td></tr>`; });
     const ex = '<td></td><td></td><td></td>';
     h += row('tot', 'Benefits', k.ben, k.tb, ex) + row('tot', 'Costs', k.cost.map(v => -v), -k.tc, ex) + row('tot', 'Net', k.net, k.tn, `<td>${f2(k.npv)}</td><td>${esc(k.payback)}</td><td></td>`) + row('tot', 'Cumulative', k.cum, null, ex) + '</tbody></table></div>';
     $('body').innerHTML = h; return; }
   const p = S.projects[view], k = calc(p);
+  if (EDIT) { $('nav').innerHTML = `<a href="#home" class="back">← All business cases</a>` + [['case', 'Case'], ['benefits', 'Lines'], ['assumptions', 'Drivers'], ['sensitivity', 'Sensitivity'], ['issues', 'Issues']].map(([s, t]) => `<a href="#${s}" data-jump="${s}">${t}</a>`).join('');
+    $('body').innerHTML = editor(p); return; }
   $('nav').innerHTML = `<a href="#home" class="back">← All business cases</a>` + ['benefits', 'costs', 'assumptions', 'sensitivity', 'issues'].map(s => `<a href="#${s}" data-jump="${s}">${s[0].toUpperCase() + s.slice(1)}</a>`).join('');
   $('body').innerHTML = `<h3>Summary</h3><div class="scroll"><table id="tbl"><thead><tr><th>M EUR</th>${yh()}<th>Total</th></tr></thead><tbody>${row('tot', 'Benefits', k.ben, k.tb) + row('tot', 'Costs', k.cost.map(v => -v), -k.tc) + row('tot', 'Net', k.net, k.tn) + row('tot', 'Cumulative', k.cum, null)}</tbody></table></div>` +
     lineBlock(p, 'Benefit') + lineBlock(p, 'Cost') + assumptions(p) + sensitivity(p) + issues(p);
@@ -292,11 +322,185 @@ function render(){
   if (view !== 'combined' && !S.projects[view]) view = 'combined';
   document.querySelector('main').classList.toggle('home', view === 'combined');
   const p = view === 'combined' ? combined() : S.projects[view], k = calc(p);
+  heads(p, k);
+  rail(); kpis(k); body(); draw();
+}
+// ---------- editing, data file, GitHub save
+let EDIT = false, dirty = false, delArm = false, saveArm = false, loadedSha = null, draftT = null;
+const REPO = (() => { const h = location.hostname.match(/^([^.]+)\.github\.io$/i), seg = location.pathname.split('/').filter(Boolean)[0];
+  return {owner: h ? h[1] : 'pradelg364-eng', repo: h && seg ? seg : 'sidel-eng-competitiveness'}; })();
+const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/data.json`;
+const TK = 'bc_gh_token_' + REPO.repo, DK = 'bc_draft_' + REPO.repo;
+const ls = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: k => { try { localStorage.removeItem(k); } catch {} }};
+const CONF = ['High', 'Medium', 'Low'], DST = ['Agreed', 'To confirm', 'Estimate', 'Extrapolated'], IST = ['Open', 'In progress', 'Closed'], CST = ['Draft', 'Proposal', 'Approved', 'On hold'];
+const isPct = u => /%/.test(u || '');
+const zeros = () => S.years.map(() => 0);
+const r4 = v => v == null || v === '' ? '' : +(+v).toFixed(4);
+const dshow = (v, u) => v == null || v === '' ? '' : isPct(u) ? +(v * 100).toFixed(6) : +(+v).toFixed(6);
+const inp = (path, v, o = {}) => `<input data-e="${path}" value="${esc(v)}"${o.type ? ` type="${o.type}" step="any"` : ''}${o.ro ? ' readonly tabindex="-1" class="calc"' : ''}${o.w ? ` style="width:${o.w}"` : ''} aria-label="${esc(o.lab || path)}">`;
+const sel = (path, v, opts, lab) => { const list = opts.map(o => Array.isArray(o) ? o : [o, o]); if (v && !list.some(o => o[0] === v)) list.unshift([v, v]);
+  return `<select data-e="${path}" aria-label="${esc(lab || path)}">${list.map(([val, txt]) => `<option value="${esc(val)}" ${String(val) === String(v ?? '') ? 'selected' : ''}>${esc(txt)}</option>`).join('')}</select>`; };
+
+function prepEdit(p){
+  p.checks = []; const dv = driverMap(p), n = S.years.length;
+  p.drivers.forEach(d => { d.vals = S.years.map((_, i) => typeof d.vals?.[i] === 'number' ? d.vals[i] : (+d.vals?.[i] || 0)); });
+  p.lines.forEach(l => { l.err = ''; l.fvals = null;
+    if (!l.expr) { l.vals = S.years.map((_, i) => +(l.vals?.[i]) || 0); return; }
+    try { l.fvals = lineVals(p, l, dv); if (l.fvals.some(v => !isFinite(v))) throw new Error('division by zero'); l.vals = l.fvals.slice(); }
+    catch (e) { l.err = e.message; l.vals = zeros(); p.checks.push(`${l.line}: formula error (${e.message})`); } });
+  void n;
+}
+function normalise(p){
+  return {name: p.name || 'New business case', short: p.short || '', owner: p.owner || '', version: p.version || '', status: p.status || 'Draft', source: p.source || '', desc: p.desc || '',
+    include: p.include !== false,
+    lines: (p.lines || []).map(l => ({type: l.type === 'Cost' ? 'Cost' : 'Benefit', cat: l.cat || '', line: l.line || '', expr: l.expr || '', basis: l.basis || '', vals: l.expr ? null : (l.vals || []).slice()})),
+    drivers: (p.drivers || []).map(d => ({id: d.id, name: d.name || '', unit: d.unit || '', vals: (d.vals || []).slice(), source: d.source || '', owner: d.owner || '', conf: d.conf || 'Low', status: d.status || 'Estimate'})),
+    sens: (p.sens || []).map(s => ({case: s.case || '', id: s.id || '', op: s.op === 'set' ? 'set' : 'x', val: +s.val || 0, year: s.year ? String(s.year) : '', desc: s.desc || ''})),
+    issues: (p.issues || []).map(i => ({n: String(i.n ?? ''), issue: i.issue || '', impact: i.impact || '', owner: i.owner || '', due: i.due || '', status: i.status || 'Open'}))};
+}
+function loadData(obj){
+  const arr = Array.isArray(obj) ? obj : obj.projects;
+  S = {years: (!Array.isArray(obj) && obj.years) || [2026, 2027, 2028, 2029, 2030, 2031], projects: arr.map(normalise), savedAt: Array.isArray(obj) ? '' : obj.savedAt || ''};
+  if (!Array.isArray(obj)) { if (obj.rate != null) $('rate').value = obj.rate; if (obj.base != null) $('base').value = obj.base; }
+  S.projects.forEach(prepEdit);
+}
+const serialize = () => ({format: 'sidel-business-cases/1', savedAt: new Date().toISOString(), rate: +$('rate').value, base: +$('base').value, years: S.years,
+  projects: S.projects.map(p => ({name: p.name, short: p.short, owner: p.owner, version: p.version, status: p.status, source: p.source, desc: p.desc, include: p.include,
+    lines: p.lines.map(l => ({type: l.type, cat: l.cat, line: l.line, expr: l.expr, basis: l.basis, vals: l.expr ? null : l.vals.slice()})),
+    drivers: p.drivers.map(d => ({id: d.id, name: d.name, unit: d.unit, vals: d.vals.slice(), source: d.source, owner: d.owner, conf: d.conf, status: d.status})),
+    sens: p.sens.map(s => ({case: s.case, id: s.id, op: s.op, val: s.val, year: s.year, desc: s.desc})),
+    issues: p.issues.map(i => ({n: i.n, issue: i.issue, impact: i.impact, owner: i.owner, due: i.due, status: i.status}))}))});
+function markDirty(){
+  dirty = true; saveArm = false; $('save').classList.add('dirty'); $('save').textContent = 'Save to GitHub';
+  clearTimeout(draftT); draftT = setTimeout(() => ls.set(DK, JSON.stringify({at: new Date().toISOString(), sha: loadedSha, data: serialize()})), 600);
+}
+function clean(){ dirty = false; $('save').classList.remove('dirty'); clearTimeout(draftT); ls.del(DK); }
+function heads(p, k){
   $('vt').textContent = p.name;
   $('vm').textContent = view === 'combined' ? 'Business cases included: ' + (p.inc.map(q => q.short || q.name).join(', ') || 'none') : [p.owner, p.version, p.status, p.source].filter(Boolean).join(' · ') + (p.desc ? '. ' + p.desc : '');
   $('find').textContent = `${p.short || p.name}: ${f1(k.tn)} M€ net over ${S.years[0]}-${S.years.at(-1)}, NPV ${f1(k.npv)} M€, payback ${k.payback}, peak funding ${f1(k.peak)} M€.`;
-  rail(); kpis(k); body(); draw();
+  const d = S.savedAt ? new Date(S.savedAt) : null;
+  $('note').textContent = `All amounts in M EUR, incremental vs. today. Costs entered positive and shown negative. Data ${d && !isNaN(d) ? 'last saved ' + d.toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'}) : 'as of 27 Nov 2026 (built-in)'}${dirty ? ', with unsaved edits on this computer' : ''}. Drafts carry placeholder drivers flagged Low / Estimate. Strictly Confidential - Sidel Property.`;
 }
+function editor(p){
+  const vi = view, yhh = yh();
+  const act = (sec, r, len) => `<td class="t nw"><button type="button" class="mini" data-a="up" data-s="${sec}" data-r="${r}" ${r === 0 ? 'disabled' : ''} aria-label="Move row up">↑</button><button type="button" class="mini" data-a="down" data-s="${sec}" data-r="${r}" ${r === len - 1 ? 'disabled' : ''} aria-label="Move row down">↓</button><button type="button" class="mini del" data-a="del" data-s="${sec}" data-r="${r}" aria-label="Delete row">✕</button></td>`;
+  let h = `<div class="ed"><h3 id="case">Business case</h3><div class="mgrid">
+    <label>Name${inp('m.0.name', p.name)}</label><label>Short name (cards, chart)${inp('m.0.short', p.short)}</label><label>Owner${inp('m.0.owner', p.owner)}</label>
+    <label>Version${inp('m.0.version', p.version)}</label><label>Status${sel('m.0.status', p.status, CST)}</label><label>Sources${inp('m.0.source', p.source)}</label>
+    <label class="wide">Description<textarea data-e="m.0.desc" rows="2">${esc(p.desc)}</textarea></label></div>
+    <div class="acts2"><button type="button" data-a="dup">Duplicate case</button><button type="button" data-a="left" ${vi === 0 ? 'disabled' : ''}>Move earlier</button><button type="button" data-a="right" ${vi === S.projects.length - 1 ? 'disabled' : ''}>Move later</button><button type="button" data-a="delcase" class="${delArm ? 'arm' : 'del'}">${delArm ? 'Click again to delete this case' : 'Delete case'}</button></div>`;
+  h += `<h3 id="benefits">Benefit and cost lines</h3><p class="meta">Formula: driver IDs, numbers and + - * / ( ), result in M EUR, e.g. <code>D01*D02/1000</code>. Leave the formula empty to type the yearly values. Costs are entered positive. Grey values are calculated.</p>
+    <div class="scroll"><table class="et"><thead><tr><th class="t">Type</th><th class="t">Category</th><th class="t">Line</th><th class="t">Formula</th>${yhh}<th>Total</th><th class="t">Basis / comment</th><th></th></tr></thead><tbody>`;
+  p.lines.forEach((l, r) => { h += `<tr><td class="t">${sel(`l.${r}.type`, l.type, ['Benefit', 'Cost'], 'Type')}</td><td class="t">${inp(`l.${r}.cat`, l.cat, {w: '130px', lab: 'Category'})}</td><td class="t">${inp(`l.${r}.line`, l.line, {w: '210px', lab: 'Line'})}</td><td class="t">${inp(`l.${r}.expr`, l.expr, {w: '200px', lab: 'Formula'})}<div class="ferr" id="fe${r}">${l.err ? 'Formula: ' + esc(l.err) : ''}</div></td>${S.years.map((y, i) => `<td>${inp(`l.${r}.vals.${i}`, r4(l.vals[i]), {type: 'number', ro: !!l.expr, w: '80px', lab: y})}</td>`).join('')}<td><b id="lt${r}">${f2(l.vals.reduce((a, b) => a + b, 0))}</b></td><td class="t">${inp(`l.${r}.basis`, l.basis, {w: '260px', lab: 'Basis'})}</td>${act('l', r, p.lines.length)}</tr>`; });
+  h += `</tbody></table></div><div class="acts2"><button type="button" data-a="add" data-s="l" data-t="Benefit">+ Benefit line</button><button type="button" data-a="add" data-s="l" data-t="Cost">+ Cost line</button></div>`;
+  h += `<h3 id="assumptions">Drivers and assumptions (${p.drivers.length})</h3><p class="meta">For % units type the percent (8 means 8%). Renaming a driver ID updates the formulas and sensitivities that use it.</p>
+    <div class="scroll"><table class="et"><thead><tr><th class="t">ID</th><th class="t">Driver</th><th class="t">Unit</th>${yhh}<th class="t">Confidence</th><th class="t">Status</th><th class="t">Source / basis</th><th class="t">Owner</th><th></th></tr></thead><tbody>`;
+  p.drivers.forEach((d, r) => { h += `<tr><td class="t">${inp(`d.${r}.id`, d.id, {w: '66px', lab: 'Driver ID'})}</td><td class="t">${inp(`d.${r}.name`, d.name, {w: '230px', lab: 'Driver'})}</td><td class="t">${inp(`d.${r}.unit`, d.unit, {w: '96px', lab: 'Unit'})}</td>${S.years.map((y, i) => `<td>${inp(`d.${r}.vals.${i}`, dshow(d.vals[i], d.unit), {type: 'number', w: '80px', lab: y})}</td>`).join('')}<td class="t">${sel(`d.${r}.conf`, d.conf, CONF, 'Confidence')}</td><td class="t">${sel(`d.${r}.status`, d.status, DST, 'Status')}</td><td class="t">${inp(`d.${r}.source`, d.source, {w: '260px', lab: 'Source'})}</td><td class="t">${inp(`d.${r}.owner`, d.owner, {w: '150px', lab: 'Owner'})}</td>${act('d', r, p.drivers.length)}</tr>`; });
+  h += `</tbody></table></div><div class="acts2"><button type="button" data-a="add" data-s="d">+ Driver</button></div>`;
+  const dids = p.drivers.map(d => d.id), yrs = [['', 'All years'], ...S.years.map(y => [String(y), String(y)])];
+  h += `<h3 id="sensitivity">Sensitivity cases</h3><p class="meta">Rows with the same case name are applied together. × multiplies the driver, = replaces its value (for % drivers type the fraction, 0.5 = 50%).</p>
+    <div class="scroll"><table class="et"><thead><tr><th class="t">Case</th><th class="t">Driver</th><th class="t">Change</th><th class="t">Value</th><th class="t">Year</th><th class="t">Description</th><th></th></tr></thead><tbody>`;
+  p.sens.forEach((s, r) => { h += `<tr><td class="t">${inp(`s.${r}.case`, s.case, {w: '190px', lab: 'Case'})}</td><td class="t">${sel(`s.${r}.id`, s.id, dids, 'Driver')}</td><td class="t">${sel(`s.${r}.op`, s.op, [['x', '× multiply'], ['set', '= set to']], 'Change')}</td><td class="t">${inp(`s.${r}.val`, s.val, {type: 'number', w: '90px', lab: 'Value'})}</td><td class="t">${sel(`s.${r}.year`, s.year, yrs, 'Year')}</td><td class="t">${inp(`s.${r}.desc`, s.desc, {w: '300px', lab: 'Description'})}</td>${act('s', r, p.sens.length)}</tr>`; });
+  h += `</tbody></table></div><div class="acts2"><button type="button" data-a="add" data-s="s" ${dids.length ? '' : 'disabled'}>+ Sensitivity row</button></div><div id="sensres">${sensRes(p)}</div>`;
+  h += `<h3 id="issues">Open issues (${p.issues.length})</h3><div class="scroll"><table class="et"><thead><tr><th class="t">#</th><th class="t">Issue</th><th class="t">Impact</th><th class="t">Owner</th><th class="t">Due</th><th class="t">Status</th><th></th></tr></thead><tbody>`;
+  p.issues.forEach((i, r) => { h += `<tr><td class="t">${inp(`i.${r}.n`, i.n, {w: '44px', lab: 'Number'})}</td><td class="t"><textarea data-e="i.${r}.issue" rows="2" style="width:300px" aria-label="Issue">${esc(i.issue)}</textarea></td><td class="t"><textarea data-e="i.${r}.impact" rows="2" style="width:240px" aria-label="Impact">${esc(i.impact)}</textarea></td><td class="t">${inp(`i.${r}.owner`, i.owner, {w: '150px', lab: 'Owner'})}</td><td class="t">${inp(`i.${r}.due`, i.due, {w: '110px', lab: 'Due'})}</td><td class="t">${sel(`i.${r}.status`, i.status, IST, 'Status')}</td>${act('i', r, p.issues.length)}</tr>`; });
+  h += `</tbody></table></div><div class="acts2"><button type="button" data-a="add" data-s="i">+ Issue</button></div></div>`;
+  return h;
+}
+const sensRes = p => p.sens.length ? sensitivity(p).replace(/<h3[^>]*>.*?<\/h3>/, '<h4 class="sub">Result of each case</h4>') : '';
+function refresh(p){
+  prepEdit(p); markDirty();
+  p.lines.forEach((l, r) => { S.years.forEach((_, i) => { const e = document.querySelector(`[data-e="l.${r}.vals.${i}"]`); if (!e) return;
+      e.readOnly = !!l.expr; e.classList.toggle('calc', !!l.expr); e.tabIndex = l.expr ? -1 : 0; if (l.expr && document.activeElement !== e) e.value = r4(l.vals[i]); });
+    const t = $('lt' + r); if (t) t.textContent = f2(l.vals.reduce((a, b) => a + b, 0)); const fe = $('fe' + r); if (fe) fe.textContent = l.err ? 'Formula: ' + l.err : ''; });
+  const sr = $('sensres'); if (sr) sr.innerHTML = sensRes(p);
+  const k = calc(p); heads(p, k); kpis(k); rail(); draw();
+}
+function setField(p, path, el){
+  const [sec, r, f, yi] = path.split('.'), v = el.value;
+  if (sec === 'm') { p[f] = v; return; }
+  const o = {l: p.lines, d: p.drivers, s: p.sens, i: p.issues}[sec][+r];
+  if (f === 'vals') { const x = parseFloat(v), num = isNaN(x) ? 0 : x; o.vals[+yi] = sec === 'd' && isPct(o.unit) ? num / 100 : num; return; }
+  if (f === 'expr') { o.expr = v.trim(); if (!o.expr) o.vals = (o.vals || zeros()).slice(); return; }
+  if (sec === 's' && f === 'val') { o.val = isNaN(parseFloat(v)) ? 0 : parseFloat(v); return; }
+  o[f] = v;
+}
+function renameDriver(p, d, nid, el){
+  nid = nid.trim().toUpperCase();
+  if (!/^[A-Z]\w*$/.test(nid)) { $('msg').textContent = 'A driver ID must start with a letter (letters, digits, _).'; el.value = d.id; return false; }
+  if (nid !== d.id.toUpperCase() && p.drivers.some(x => x !== d && x.id.toUpperCase() === nid)) { $('msg').textContent = `Driver ID ${nid} already exists in this case.`; el.value = d.id; return false; }
+  const old = d.id.toUpperCase(), re = /[A-Za-z]\w*/g;
+  p.lines.forEach(l => { if (l.expr) l.expr = l.expr.replace(re, t => t.toUpperCase() === old ? nid : t); });
+  p.sens.forEach(s => { if (String(s.id).toUpperCase() === old) s.id = nid; });
+  d.id = nid; return true;
+}
+const nextId = p => { const m = Math.max(0, ...p.drivers.map(d => +(d.id.match(/^D(\d+)$/i) || [])[1] || 0)); return 'D' + String(m + 1).padStart(2, '0'); };
+const blankCase = () => normalise({name: 'New business case', short: 'New case', owner: '', version: 'V0, ' + new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), status: 'Draft',
+  lines: [{type: 'Benefit', cat: 'Benefit', line: 'New benefit line', expr: 'D01', basis: ''}, {type: 'Cost', cat: 'Cost', line: 'New cost line', expr: '', vals: [0, 0, 0, 0, 0, 0], basis: ''}],
+  drivers: [{id: 'D01', name: 'New driver', unit: 'M EUR', vals: [0, 0, 0, 0, 0, 0], conf: 'Low', status: 'Estimate'}]});
+function structural(a, b){
+  const p = view === 'combined' ? null : S.projects[view], keepY = window.scrollY;
+  if (a === 'newcase') { S.projects.push(blankCase()); prepEdit(S.projects.at(-1)); markDirty(); delArm = false; go(S.projects.length - 1); $('msg').textContent = 'New business case added. Fill it in, then Save to GitHub.'; return; }
+  if (!p) return;
+  if (a === 'delcase') { if (!delArm) { delArm = true; render(); window.scrollTo(0, keepY); return; }
+    const nm = p.name; S.projects.splice(view, 1); delArm = false; markDirty(); view = 'combined'; go('combined'); render(); $('msg').textContent = `"${nm}" deleted. Save to GitHub to make it final, or Reload saved data to undo.`; return; }
+  delArm = false;
+  if (a === 'dup') { const c = normalise(JSON.parse(JSON.stringify(serialize().projects[view]))); c.name += ' (copy)'; c.short = (c.short || c.name) + ' (copy)'; S.projects.splice(view + 1, 0, c); prepEdit(c); markDirty(); go(view + 1); return; }
+  if (a === 'left' || a === 'right') { const j = view + (a === 'left' ? -1 : 1); if (j < 0 || j >= S.projects.length) return; [S.projects[view], S.projects[j]] = [S.projects[j], S.projects[view]]; markDirty(); go(j); return; }
+  const sec = b.dataset.s, r = +b.dataset.r, arr = {l: p.lines, d: p.drivers, s: p.sens, i: p.issues}[sec];
+  if (a === 'add') {
+    if (sec === 'l') { const t = b.dataset.t; arr.push({type: t, cat: t, line: 'New ' + t.toLowerCase() + ' line', expr: '', basis: '', vals: zeros()}); }
+    if (sec === 'd') arr.push({id: nextId(p), name: 'New driver', unit: '', vals: zeros(), source: '', owner: '', conf: 'Low', status: 'Estimate'});
+    if (sec === 's') arr.push({case: 'New case', id: p.drivers[0]?.id || '', op: 'x', val: 1, year: '', desc: ''});
+    if (sec === 'i') arr.push({n: String(arr.length + 1), issue: '', impact: '', owner: '', due: '', status: 'Open'});
+  }
+  if (a === 'del') { if (sec === 'd') { const id = arr[r].id.toUpperCase(), used = p.lines.filter(l => ids(l.expr || '').includes(id)).map(l => l.line);
+      if (used.length) { $('msg').textContent = `Driver ${id} is used in: ${used.join('; ')}. Remove it from those formulas first.`; return; }
+      p.sens = p.sens.filter(s => String(s.id).toUpperCase() !== id); }
+    arr.splice(r, 1); }
+  if (a === 'up' && r > 0) [arr[r - 1], arr[r]] = [arr[r], arr[r - 1]];
+  if (a === 'down' && r < arr.length - 1) [arr[r + 1], arr[r]] = [arr[r], arr[r + 1]];
+  prepEdit(p); markDirty(); render(); window.scrollTo(0, keepY);
+}
+// ---------- GitHub
+const b64e = s => { const u = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < u.length; i += 0x8000) o += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(o); };
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const gh = (tok, opt = {}) => fetch(API + (opt.method ? '' : '?ref=main&t=' + Date.now()), {cache: 'no-store', ...opt, headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + tok, ...(opt.headers || {})}});
+function tokenForm(why){
+  $('msg').innerHTML = `${why ? esc(why) + ' ' : ''}<span class="tokf"><label for="tokin">GitHub token for ${esc(REPO.owner)}/${esc(REPO.repo)}</label><input id="tokin" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."><button type="button" id="toksave">Keep on this computer</button>${ls.get(TK) ? '<button type="button" id="tokclr">Forget stored token</button>' : ''}<button type="button" id="tokx">Close</button></span>`;
+  $('tokin').focus();
+}
+async function save(){
+  const tok = ls.get(TK); if (!tok) { tokenForm('To save, store a GitHub token first (fine-grained, this repository only, Contents: read and write).'); return; }
+  $('msg').textContent = 'Saving to GitHub…';
+  try {
+    const g = await gh(tok); let sha;
+    if (g.status === 200) { sha = (await g.json()).sha; if (loadedSha && sha !== loadedSha && !saveArm) { saveArm = true; $('save').textContent = 'Overwrite on GitHub'; $('msg').textContent = 'data.json changed on GitHub since this page loaded (another save?). Click "Overwrite on GitHub" to replace it with your version, or Reload saved data to take theirs.'; return; } }
+    else if (g.status === 401 || g.status === 403) { tokenForm('GitHub refused the token (expired, or no write access to this repository).'); return; }
+    else if (g.status !== 404) throw new Error('GitHub answered ' + g.status);
+    const data = serialize(), body = {message: `Update business cases from the site (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC)`, content: b64e(JSON.stringify(data, null, 1)), branch: 'main'}; if (sha) body.sha = sha;
+    const r = await gh(tok, {method: 'PUT', body: JSON.stringify(body), headers: {'Content-Type': 'application/json'}});
+    if (r.status === 401 || r.status === 403) { tokenForm('GitHub refused the save (token without Contents write access to this repository).'); return; }
+    if (r.status === 409) { $('msg').textContent = 'Save conflict: data.json changed meanwhile. Click Save again.'; loadedSha = null; return; }
+    if (!r.ok) throw new Error('GitHub answered ' + r.status);
+    const j = await r.json(); loadedSha = j.content.sha; S.savedAt = data.savedAt; clean(); saveArm = false; $('save').textContent = 'Save to GitHub';
+    const k = calc(view === 'combined' ? combined() : S.projects[view]); heads(view === 'combined' ? combined() : S.projects[view], k);
+    $('msg').innerHTML = `Saved to GitHub (<a href="${esc(j.commit.html_url)}" target="_blank" rel="noopener">see the change</a>). The public page shows it within about a minute.`;
+  } catch (e) { $('msg').textContent = 'Save failed: ' + e.message + '. Your edits are kept on this computer as a draft.'; }
+}
+async function fetchSaved(){
+  const tok = ls.get(TK);
+  if (tok) { try { const g = await gh(tok); if (g.status === 200) { const j = await g.json(); loadedSha = j.sha; return JSON.parse(b64d(j.content)); } } catch {} }
+  try { const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) return await r.json(); } catch {}
+  return null;
+}
+function setEdit(on){
+  EDIT = on; delArm = false; document.body.classList.toggle('editing', on); $('edit').setAttribute('aria-pressed', on); $('edit').textContent = on ? 'Done editing' : 'Edit';
+  $('edctl').hidden = !on; const y = window.scrollY; render(); window.scrollTo(0, y);
+  if (on && !$('msg').textContent) $('msg').textContent = view === 'combined' ? 'Edit mode: open a business case to edit it, or add a new one.' : 'Edit mode: every field below is editable; figures update as you type.';
+}
+
 // ---------- minimal xlsx reader (zip + XML), no external library
 async function unzip(buf){
   const dv = new DataView(buf), u8 = new Uint8Array(buf), out = {}, td = new TextDecoder();
@@ -350,32 +554,58 @@ function parse(sheets){
   return {years, projects};
 }
 $('xl').addEventListener('change', async ev => { const f = ev.target.files[0]; if (!f) return;
-  try { const r = parse(await readXlsx(await f.arrayBuffer())); S = {years: r.years, projects: r.projects}; S.projects.forEach(prep); view = 'combined'; go('combined'); open.clear();
+  try { const r = parse(await readXlsx(await f.arrayBuffer())); S = {years: r.years, projects: r.projects, savedAt: S.savedAt}; S.projects.forEach(prep); markDirty(); view = 'combined'; go('combined'); open.clear();
     const nc = S.projects.reduce((a, p) => a + p.checks.length, 0);
     $('msg').textContent = `Loaded ${r.projects.length} project(s) from ${f.name}.` + (nc ? ` ${nc} formula check(s) to review.` : ' All line formulas match the drivers.'); render(); }
   catch (err) { $('msg').textContent = 'Could not read the file: ' + err.message; }
   ev.target.value = ''; });
 $('rail').addEventListener('click', ev => { const cb = ev.target.closest('input[type=checkbox]');
-  if (cb) { S.projects[+cb.dataset.i].include = cb.checked; render(); return; }
+  if (cb) { S.projects[+cb.dataset.i].include = cb.checked; if (EDIT) markDirty(); render(); return; }
   const b = ev.target.closest('.proj'); if (!b) return; go(b.dataset.v === 'combined' ? 'combined' : +b.dataset.v); });
 $('rail').addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('proj')) { ev.preventDefault(); ev.target.click(); } });
-$('body').addEventListener('click', ev => { const o = ev.target.closest('.open'); if (o) { go(+o.dataset.o); return; }
+$('body').addEventListener('click', ev => { const a = ev.target.closest('[data-a]'); if (a && EDIT) { structural(a.dataset.a, a); return; }
+  const o = ev.target.closest('.open'); if (o) { go(+o.dataset.o); return; }
   const t = ev.target.closest('.tg'); if (!t) return; const key = view + ':' + t.dataset.k; open.has(key) ? open.delete(key) : open.add(key);
   const y = window.scrollY; body(); window.scrollTo(0, y); const nt = $('body').querySelector(`.tg[data-k="${t.dataset.k}"]`); if (nt) nt.focus(); });
-$('body').addEventListener('change', ev => { if (ev.target.dataset.i != null && ev.target.type === 'checkbox') { S.projects[+ev.target.dataset.i].include = ev.target.checked; render(); return; }
+$('body').addEventListener('input', ev => { const e = ev.target.closest('[data-e]'); if (!e || !EDIT || view === 'combined') return;
+  const path = e.dataset.e; if (/^d\.\d+\.(id|unit)$/.test(path)) return; const p = S.projects[view]; setField(p, path, e); refresh(p); });
+$('body').addEventListener('change', ev => { const e = ev.target.closest('[data-e]');
+  if (e && EDIT && view !== 'combined') { const p = S.projects[view], path = e.dataset.e, m = path.match(/^d\.(\d+)\.(id|unit)$/);
+    if (m) { const d = p.drivers[+m[1]]; if (m[2] === 'id') { if (!renameDriver(p, d, e.value, e)) return; } else d.unit = e.value; prepEdit(p); markDirty(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    if (/^l\.\d+\.expr$/.test(path) || /\.type$/.test(path)) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+    return; }
+  if (ev.target.dataset.i != null && ev.target.type === 'checkbox') { S.projects[+ev.target.dataset.i].include = ev.target.checked; if (EDIT) markDirty(); render(); return; }
   if (ev.target.id === 'fc') flt.conf = ev.target.value; else if (ev.target.id === 'fs') flt.status = ev.target.value; else return;
   const y = window.scrollY; body(); window.scrollTo(0, y); });
 $('nav').addEventListener('click', ev => { const a = ev.target.closest('a[data-jump]'); if (!a) return; ev.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) el.scrollIntoView({behavior: 'smooth'}); });
-['rate', 'base'].forEach(id => $(id).addEventListener('input', render));
-$('reset').addEventListener('click', () => { loadSample(); open.clear(); $('msg').textContent = 'Built-in data restored.'; view = 'combined'; go('combined'); render(); });
+['rate', 'base'].forEach(id => $(id).addEventListener('input', () => { if (EDIT) markDirty(); render(); }));
+$('reset').addEventListener('click', async () => { if (dirty && !$('reset').dataset.arm) { $('reset').dataset.arm = 1; $('reset').textContent = 'Discard my edits?'; $('msg').textContent = 'You have unsaved edits. Click "Discard my edits?" to reload the saved data anyway.'; return; }
+  delete $('reset').dataset.arm; $('reset').textContent = 'Reload saved data';
+  const d = await fetchSaved(); if (d) loadData(d); else loadSample(); clean(); open.clear(); delArm = false; $('msg').textContent = d ? 'Saved data reloaded.' : 'No saved data file found: built-in data loaded.'; view = 'combined'; go('combined'); render(); });
+$('edit').addEventListener('click', () => setEdit(!EDIT));
+$('save').addEventListener('click', save);
+$('newc').addEventListener('click', () => structural('newcase'));
+$('tok').addEventListener('click', () => tokenForm(''));
+$('dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(serialize(), null, 1)], {type: 'application/json'})); a.download = 'business-cases-data_' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+$('msg').addEventListener('click', ev => { const t = ev.target;
+  if (t.id === 'toksave') { const v = $('tokin').value.trim(); if (!v) return; ls.set(TK, v) ? ($('msg').textContent = 'Token kept in this browser only. Click Save to GitHub.') : ($('msg').textContent = 'This browser blocks local storage: the token cannot be kept.'); }
+  else if (t.id === 'tokclr') { ls.del(TK); $('msg').textContent = 'Stored token removed from this browser.'; }
+  else if (t.id === 'tokx') $('msg').textContent = '';
+  else if (t.id === 'drok') { const d = JSON.parse(ls.get(DK) || 'null'); if (d) { loadData(d.data); markDirty(); setEdit(true); $('msg').textContent = 'Unsaved edits restored. Save to GitHub when ready.'; } }
+  else if (t.id === 'drno') { ls.del(DK); $('msg').textContent = 'Draft discarded.'; } });
+$('msg').addEventListener('keydown', ev => { if (ev.target.id === 'tokin' && ev.key === 'Enter') $('toksave').click(); });
 $('copy').addEventListener('click', async () => { const t = $('tbl'); if (!t) return; const txt = Array.from(t.rows).map(r => Array.from(r.cells).map(c => c.textContent).join('\t')).join('\n');
   try { await navigator.clipboard.writeText(txt); $('msg').textContent = 'Summary table copied: paste it into Excel or PowerPoint.'; } catch { $('msg').textContent = 'Copy was blocked by the browser.'; } });
 function route(){ const h = location.hash.slice(1);
-  if (['benefits', 'costs', 'assumptions', 'sensitivity', 'issues'].includes(h)) return;
+  if (['case', 'benefits', 'costs', 'assumptions', 'sensitivity', 'issues'].includes(h)) return;
   const m = h.match(/^case-(\d+)$/), nv = m && S.projects[+m[1] - 1] ? +m[1] - 1 : 'combined';
-  if (nv !== view) { view = nv; flt.conf = flt.status = ''; render(); window.scrollTo(0, 0); } }
+  if (nv !== view) { view = nv; delArm = false; if (EDIT) $('msg').textContent = nv === 'combined' ? 'Edit mode: open a business case to edit it, or add a new one.' : 'Edit mode: every field below is editable; figures update as you type.'; flt.conf = flt.status = ''; render(); window.scrollTo(0, 0); } }
 window.addEventListener('hashchange', route);
 const ro = new ResizeObserver(draw); ro.observe($('svg'));
-loadSample(); route(); render();
+(async () => { loadSample(); route(); render();
+  const d = await fetchSaved(); if (d) { loadData(d); const y = window.scrollY; render(); window.scrollTo(0, y); }
+  const dr = JSON.parse(ls.get(DK) || 'null');
+  if (dr && dr.data) $('msg').innerHTML = `Unsaved edits from ${esc(new Date(dr.at).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'}))} found on this computer. <button type="button" id="drok">Restore them</button> <button type="button" id="drno">Discard</button>`;
+})();
 }
 </script></body></html>
