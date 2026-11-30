@@ -1,6 +1,6 @@
 {
  "format": "sidel-business-cases/1",
- "savedAt": "2026-11-27T12:22:51.006Z",
+ "savedAt": "2026-11-30T11:48:26.082Z",
  "rate": 10,
  "base": 2026,
  "years": [
@@ -16,9 +16,9 @@
    "name": "Ben Li + Dragon Global (merged)",
    "short": "Ben Li + Dragon",
    "owner": "Gilles Pradel / Gu Zhimin / Riccardo Codega",
-   "version": "V12 + Codega, 26 Nov 2026",
+   "version": "V12 + Codega + Gu Zhimin learning curve, 30 Nov 2026",
    "status": "Proposal",
-   "source": "Ben Li V12 (23 Nov 2026); Business Case Dragon Global (R. Codega, Nov 2026); Ben Li budget plan (Gu Zhimin)",
+   "source": "Ben Li V12 (23 Nov 2026); Business Case Dragon Global (R. Codega, Nov 2026); Ben Li budget plan (Gu Zhimin); Gu Zhimin email 25 Nov 2026 (cost centres, learning curve)",
    "desc": "Beijing design-to-cost team (17 hires) plus Dragon global offer. Only RoW Dragon margin counted (China volumes happen anyway). 2030-31 Dragon held at 2029 level.",
    "include": true,
    "lines": [
@@ -76,6 +76,14 @@
      "line": "Dragon business development",
      "expr": "D22/1000",
      "basis": "Codega BD cost",
+     "vals": null
+    },
+    {
+     "type": "Cost",
+     "cat": "Learning curve",
+     "line": "Newcomer learning curve, Beijing ETO",
+     "expr": "D23*D24/1000",
+     "basis": "Newcomers x 20k (Gu Zhimin budget plan red dots: -160 / -80 / -120k)",
      "vals": null
     }
    ],
@@ -453,6 +461,40 @@
      "owner": "Riccardo Codega",
      "conf": "Medium",
      "status": "Estimate"
+    },
+    {
+     "id": "D23",
+     "name": "Newcomers in Beijing ETO (cost centre 1332311)",
+     "unit": "HC",
+     "vals": [
+      0,
+      8,
+      4,
+      6,
+      0,
+      0
+     ],
+     "source": "Gu Zhimin 25 Nov: ETO 2 to 10 to 14 to 20 HC (2026-2029)",
+     "owner": "Gu Zhimin",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D24",
+     "name": "Learning-curve cost per newcomer, first year",
+     "unit": "k EUR/HC",
+     "vals": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+     ],
+     "source": "Gu Zhimin 25 Nov: 3 months not productive at 50k full cost per HC + 8k training or travel",
+     "owner": "Gu Zhimin",
+     "conf": "Medium",
+     "status": "Agreed"
     }
    ],
    "sens": [
@@ -588,7 +630,7 @@
    "issues": [
     {
      "n": "1",
-     "issue": "Budget plan rate 69k per FTE flat vs Beijing reference ~81k loaded (+3%/yr)",
+     "issue": "Cost per HC: budget plan ~69k per FTE flat (ETO 1,381k / 20 FTE), Gu Zhimin full cost 50k, Beijing reference ~81k loaded",
      "impact": "ETO cost +0.35 to 0.4 M EUR/yr from 2029",
      "owner": "Gu Zhimin / Michelle Zhao",
      "due": "1 Dec 2026",
@@ -612,8 +654,8 @@
     },
     {
      "n": "4",
-     "issue": "Under-absorption not in the case: ETO learning curve -160/-80/-120k, CTO BFL+CCF ~5 FTE unbooked",
-     "impact": "~0.3 to 0.5 M EUR/yr",
+     "issue": "Under-absorption: ETO learning curve now in the case (160/80/120k); CTO BFL + CCF ~5 FTE unbooked still out",
+     "impact": "CTO part to quantify",
      "owner": "Gu Zhimin",
      "due": "1 Dec 2026",
      "status": "Open"
@@ -656,6 +698,14 @@
      "impact": "Codega case stops in 2029",
      "owner": "Riccardo Codega",
      "due": "Q1 2027",
+     "status": "Open"
+    },
+    {
+     "n": "10",
+     "issue": "ETO headcount in the budget plan 2 to 20 (18 newcomers) vs V12 17 incremental hires",
+     "impact": "Check team cost covers the 18th head",
+     "owner": "Gu Zhimin",
+     "due": "4 Dec 2026",
      "status": "Open"
     }
    ]
