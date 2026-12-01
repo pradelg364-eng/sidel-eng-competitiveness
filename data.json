@@ -1,6 +1,6 @@
 {
  "format": "sidel-business-cases/1",
- "savedAt": "2026-11-30T11:48:26.082Z",
+ "savedAt": "2026-12-01T08:09:08.424Z",
  "rate": 10,
  "base": 2026,
  "years": [
@@ -634,7 +634,8 @@
      "impact": "ETO cost +0.35 to 0.4 M EUR/yr from 2029",
      "owner": "Gu Zhimin / Michelle Zhao",
      "due": "1 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": true
     },
     {
      "n": "2",
@@ -642,7 +643,8 @@
      "impact": "2029 gap 0.84 M EUR between the two views",
      "owner": "Gu Zhimin / Finance",
      "due": "1 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "3",
@@ -650,7 +652,8 @@
      "impact": "0.59 / 0.29 / 0.15 M EUR, ~0.7 in 2027 at 76.6 EUR/h",
      "owner": "Gu Zhimin",
      "due": "1 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "4",
@@ -658,7 +661,8 @@
      "impact": "CTO part to quantify",
      "owner": "Gu Zhimin",
      "due": "1 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "5",
@@ -666,7 +670,8 @@
      "impact": "IM overstated ~1.0-1.4 M EUR in his case",
      "owner": "Riccardo Codega",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "6",
@@ -674,7 +679,8 @@
      "impact": "Up to 1.2 M EUR/yr in 2029",
      "owner": "Riccardo Codega",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": true
     },
     {
      "n": "7",
@@ -682,7 +688,8 @@
      "impact": "Cost counted once in this case",
      "owner": "Gilles Pradel / Riccardo Codega",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "8",
@@ -690,7 +697,8 @@
      "impact": "See sensitivity 'Attribution 50%'",
      "owner": "Finance / Sourcing",
      "due": "Q1 2027",
-     "status": "Open"
+     "status": "Open",
+     "top": true
     },
     {
      "n": "9",
@@ -698,7 +706,8 @@
      "impact": "Codega case stops in 2029",
      "owner": "Riccardo Codega",
      "due": "Q1 2027",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "10",
@@ -706,7 +715,8 @@
      "impact": "Check team cost covers the 18th head",
      "owner": "Gu Zhimin",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     }
    ]
   },
@@ -1099,7 +1109,8 @@
      "impact": "Run rate ~2.4 to ~1.9 M EUR/yr",
      "owner": "Ingrid Chaume / Finance",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": true
     },
     {
      "n": "2",
@@ -1107,15 +1118,17 @@
      "impact": "All benefit lines",
      "owner": "EU leads",
      "due": "Q1 2027",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "3",
      "issue": "One EU rate for both levers (50 vs 61.5 EUR/h)",
-     "impact": "Lever 1 +0.35 M EUR/yr at 61.5",
+     "impact": "Lever 1 +0.28 M EUR/yr at 61.5 (+1.24 over 2027-31)",
      "owner": "Andrea Mazzoni",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     },
     {
      "n": "4",
@@ -1123,7 +1136,8 @@
      "impact": "Up to all externals savings",
      "owner": "Andrea Mazzoni",
      "due": "4 Dec 2026",
-     "status": "Open"
+     "status": "Open",
+     "top": true
     },
     {
      "n": "5",
@@ -1131,7 +1145,8 @@
      "impact": "Lever 1 (1.2 M EUR/yr)",
      "owner": "Vikram Shiralkar",
      "due": "Q1 2027",
-     "status": "Open"
+     "status": "Open",
+     "top": true
     },
     {
      "n": "6",
@@ -1139,7 +1154,8 @@
      "impact": "0.32 M EUR/yr if Delivery Leads stay",
      "owner": "Deepak Kumar",
      "due": "Q1 2027",
-     "status": "Open"
+     "status": "Open",
+     "top": false
     }
    ]
   },
