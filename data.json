@@ -1,6 +1,6 @@
 {
  "format": "sidel-business-cases/1",
- "savedAt": "2026-12-01T08:09:08.424Z",
+ "savedAt": "2026-12-01T08:52:34.491Z",
  "rate": 10,
  "base": 2026,
  "years": [
@@ -724,18 +724,18 @@
    "name": "Orchestra 2.0, India engineering capacity",
    "short": "Orchestra 2.0",
    "owner": "Gilles Pradel / Deepak Kumar / Vikram Shiralkar",
-   "version": "O2 V7, 9 Nov 2026",
+   "version": "O2 V7 + Deepak wave 1 approval + 80% billable, 1 Dec 2026",
    "status": "Proposal",
    "source": "SIDEL_India_Engineering_Capacity_2027_Deepak_O2_V7 (9 Nov 2026)",
-   "desc": "Lever 1 (fill IEH to 79%, no hire) plus 23 India hires replacing 21 EU positions. India cost 14k EUR/FTE (HR basis). 2029-31 = 2028 run rate without Delivery Leads (derived).",
+   "desc": "Lever 1: IEH billable 65% to 80% by Q4 2027 (135 heads), no hire. Lever 2: wave 1 (9 India hires, 7 EU contractors out end June 2027) approved by Deepak; wave 2 (14 hires from July, 14 EU positions out end Dec 2027) released on a mid-2027 gate. India cost 14k EUR/FTE (HR basis).",
    "include": true,
    "lines": [
     {
      "type": "Benefit",
      "cat": "EU externals stopped",
-     "line": "Lever 1: EU work absorbed in Pune",
-     "expr": "D01*D02*D03/1000000",
-     "basis": "Externals absorbed x hours x rate, no hire",
+     "line": "Lever 1: IEH billable 65% to 80%, EU work absorbed",
+     "expr": "D16*D17*D18/D19*D03/1000000",
+     "basis": "Freed IEH hours / 1.3 = EU hours absorbed, x EU external rate; no hire; counts only when the EU external contract ends",
      "vals": null
     },
     {
@@ -789,38 +789,72 @@
    ],
    "drivers": [
     {
-     "id": "D01",
-     "name": "EU external FTE absorbed in Pune (Lever 1), yearly average",
-     "unit": "FTE",
+     "id": "D16",
+     "name": "IEH internal heads (whole population, direct + indirect)",
+     "unit": "heads",
      "vals": [
-      0,
-      8,
-      16,
-      16,
-      16,
-      16
+      135,
+      135,
+      135,
+      135,
+      135,
+      135
      ],
-     "source": "O2 V7: ~16 externals, ramp 50/117/183/250k in 2027",
+     "source": "Vikram O2 V5 (13 Nov): 135 internal, 65% YTD absorption 2026",
+     "owner": "Vikram Shiralkar",
+     "conf": "High",
+     "status": "Agreed"
+    },
+    {
+     "id": "D17",
+     "name": "Hours per IEH head",
+     "unit": "h/yr",
+     "vals": [
+      1650,
+      1650,
+      1650,
+      1650,
+      1650,
+      1650
+     ],
+     "source": "Resource file 2 Nov (Vikram V4 ~1,635)",
      "owner": "Vikram Shiralkar",
      "conf": "Medium",
      "status": "To confirm"
     },
     {
-     "id": "D02",
-     "name": "Hours per external FTE",
-     "unit": "h/yr",
+     "id": "D18",
+     "name": "Billable gain vs 65% baseline, yearly average",
+     "unit": "%",
      "vals": [
-      1500,
-      1500,
-      1500,
-      1500,
-      1500,
-      1500
+      0,
+      0.09,
+      0.15,
+      0.15,
+      0.15,
+      0.15
      ],
-     "source": "O2 V7",
+     "source": "Target 68/72/76/80% by quarter 2027 (avg +9 pts), 80% held from 2028",
+     "owner": "Gilles Pradel / Vikram Shiralkar",
+     "conf": "Medium",
+     "status": "Agreed"
+    },
+    {
+     "id": "D19",
+     "name": "India hours per EU hour",
+     "unit": "x",
+     "vals": [
+      1.3,
+      1.3,
+      1.3,
+      1.3,
+      1.3,
+      1.3
+     ],
+     "source": "Oct business case and Ko REVISED 3",
      "owner": "Vikram Shiralkar",
      "conf": "Medium",
-     "status": "To confirm"
+     "status": "Estimate"
     },
     {
      "id": "D03",
@@ -1055,11 +1089,11 @@
     },
     {
      "case": "Lever 1 at half",
-     "id": "D01",
+     "id": "D18",
      "op": "x",
      "val": 0.5,
      "year": "",
-     "desc": "Occupancy target (70% to 79%) only half reached"
+     "desc": "Billable gain only half reached (72.5% instead of 80%)"
     },
     {
      "case": "Wave 2 exits 6 months late",
@@ -1087,7 +1121,7 @@
     },
     {
      "case": "Downside combined",
-     "id": "D01",
+     "id": "D18",
      "op": "x",
      "val": 0.5,
      "year": "",
@@ -1095,6 +1129,22 @@
     },
     {
      "case": "Downside combined",
+     "id": "D08",
+     "op": "set",
+     "val": 0.5,
+     "year": "2028",
+     "desc": ""
+    },
+    {
+     "case": "Wave 2 not released in 2027",
+     "id": "D13",
+     "op": "set",
+     "val": 0,
+     "year": "2027",
+     "desc": "Gate not met: wave 2 hires and exits slip to 2028"
+    },
+    {
+     "case": "Wave 2 not released in 2027",
      "id": "D08",
      "op": "set",
      "val": 0.5,
@@ -1141,8 +1191,8 @@
     },
     {
      "n": "5",
-     "issue": "IEH occupancy 70% to 79% to evidence; Pune attrition",
-     "impact": "Lever 1 (1.2 M EUR/yr)",
+     "issue": "Billable 65% to 80% by Q4 2027 needs named EU work packages (Electrical, PLC first) and attrition backfill",
+     "impact": "Lever 1 1.29 M EUR/yr at 80%",
      "owner": "Vikram Shiralkar",
      "due": "Q1 2027",
      "status": "Open",
@@ -1154,6 +1204,15 @@
      "impact": "0.32 M EUR/yr if Delivery Leads stay",
      "owner": "Deepak Kumar",
      "due": "Q1 2027",
+     "status": "Open",
+     "top": false
+    },
+    {
+     "n": "7",
+     "issue": "Wave 2 gate (mid-2027): 7 wave 1 contracts ended, billable at 72% or more, named exit list for the 14",
+     "impact": "Wave 2 net ~0.76 M EUR/yr from 2028",
+     "owner": "Gilles Pradel / Vikram Shiralkar",
+     "due": "30 Jun 2027",
      "status": "Open",
      "top": false
     }
